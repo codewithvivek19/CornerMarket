@@ -1,14 +1,16 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/v2/index.html" },
-    { "source": "/index.html", "destination": "/v2/index.html" },
-    { "source": "/menu.html", "destination": "/v2/menu.html" },
-    { "source": "/find-us.html", "destination": "/v2/find-us.html" },
-    { "source": "/inn.html", "destination": "/v2/inn.html" },
-    { "source": "/merchandise.html", "destination": "/v2/merchandise.html" },
-    { "source": "/fuels.html", "destination": "/v2/fuels.html" },
-    { "source": "/contact.html", "destination": "/v2/contact.html" },
-    { "source": "/css/:path*", "destination": "/v2/css/:path*" },
-    { "source": "/js/:path*", "destination": "/v2/js/:path*" }
+  "redirects": [
+    { "source": "/", "destination": "/v2/", "permanent": true },
+    { "source": "/index.html", "destination": "/v2/", "permanent": true },
+    { "source": "/menu.html", "destination": "/v2/menu.html", "permanent": true },
+    { "source": "/find-us.html", "destination": "/v2/find-us.html", "permanent": true },
+    { "source": "/inn.html", "destination": "/v2/inn.html", "permanent": true },
+    { "source": "/merchandise.html", "destination": "/v2/merchandise.html", "permanent": true },
+    { "source": "/fuels.html", "destination": "/v2/fuels.html", "permanent": true },
+    { "source": "/contact.html", "destination": "/v2/contact.html", "permanent": true },
+    { "source": "/market.html", "destination": "/v2/merchandise.html", "permanent": true },
+    { "source": "/fuel.html", "destination": "/v2/fuels.html", "permanent": true },
+    { "source": "/visit.html", "destination": "/v2/find-us.html", "permanent": true },
+    { "source": "/icecream.html", "destination": "/v2/menu.html", "permanent": true }
   ]
 }
