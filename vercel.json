@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/v2/index.html" },
+    { "source": "/index.html", "destination": "/v2/index.html" },
+    { "source": "/menu.html", "destination": "/v2/menu.html" },
+    { "source": "/find-us.html", "destination": "/v2/find-us.html" },
+    { "source": "/inn.html", "destination": "/v2/inn.html" },
+    { "source": "/merchandise.html", "destination": "/v2/merchandise.html" },
+    { "source": "/fuels.html", "destination": "/v2/fuels.html" },
+    { "source": "/contact.html", "destination": "/v2/contact.html" },
+    { "source": "/css/:path*", "destination": "/v2/css/:path*" },
+    { "source": "/js/:path*", "destination": "/v2/js/:path*" }
+  ]
+}
