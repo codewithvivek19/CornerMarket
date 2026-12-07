@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
-V = "8"  # cache-buster for css/js
+V = "9"  # cache-buster for css/js
 
 TEL = "tel:+12765794440"
 PHONE = "+1 276-579-4440"
@@ -81,6 +81,8 @@ def head(title, desc, gl, file):
 
 
 def header(file):
+    cta = (f'<a class="pill nav__cta" href="{TEL}">Call to order</a>' if file == "menu.html"
+           else '<a class="pill pill--ink nav__cta nav__cta--menu" href="menu.html">See the full menu</a>')
     def link(href, label):
         cur = ' aria-current="page"' if href == file else ""
         soon = ' <em class="soon-dot">Soon</em>' if href == "inn.html" else ""
@@ -95,7 +97,7 @@ def header(file):
   <div class="nav__in">
     <a class="nav__logo" href="index.html" aria-label="Corner Market &amp; Café, home"><img src="../assets/img/logo.svg" alt="" width="906" height="594"></a>
     <nav class="nav__links" aria-label="Primary">{links}</nav>
-    <a class="pill nav__cta" href="{TEL}">Call to order</a>
+    {cta}
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
@@ -150,6 +152,7 @@ def scripts(gl, extra):
     out += f'<script src="js/main.js?v={V}" defer></script>\n'
     if "oj.js" in extra:
         out += f'<script src="js/oj.js?v={V}" defer></script>\n'
+    out += f'<script src="js/cart.js?v={V}" defer></script>\n'
     if gl:
         out += f'<script type="module" src="js/gl.js?v={V}"></script>\n'
     return out

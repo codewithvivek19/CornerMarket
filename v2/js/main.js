@@ -14,7 +14,7 @@
       <div class="card__img"><img src="${C.img}v2/${m.v2}.webp" data-fb="${C.img}${m.img}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';this.classList.add('is-cut')}" alt="${m.n}" loading="lazy" decoding="async"></div>
       <h3>${m.n}</h3>
       <p>${m.d}</p>
-      <div class="card__foot"><b>${m.p}</b><a class="pill" href="${C.tel}" aria-label="Call to order ${m.n}">Call to order</a></div>
+      <div class="card__foot"><b>${m.p}</b><button type="button" class="pill pill--ink add-pill" data-add="${m.n}" data-price="${m.p.replace('$', '')}" aria-label="Add ${m.n} to your order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add to order</span></button></div>
     </article>`).join('');
 
   /* ---------- FAQ accordion (first open, like the template) ---------- */
@@ -191,23 +191,10 @@
     // footer word rises
     gsap.from('.foot__word', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });
 
-    // burger layers list follows the WebGL explode progress
-    const list = $('.layers');
-    if (list) {
-      const items = $$('li', list);
-      ScrollTrigger.create({ trigger: '.inside', start: 'top 70%', end: 'bottom 40%', onToggle: s => list.classList.toggle('is-live', s.isActive),
-        onUpdate: s => { const k = Math.min(2, Math.floor(s.progress * 3)); items.forEach((li, i) => li.classList.toggle('on', i === k)); } });
-    }
     addEventListener('load', () => ScrollTrigger.refresh());
 
-    // 3D tilt on cards and photos, magnetic pills (desktop pointers only)
+    // magnetic pills (desktop pointers only). No 3D tilt: the photos are 2D and should stay flat.
     if (fine) {
-      $$('.card, .moment__img, .numbers__ph, .words__photo, .story__photo, .mcard, .mblock__art').forEach(el => {
-        el.classList.add('tilt');
-        el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-          el.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); el.classList.add('is-on'); });
-        el.addEventListener('pointerleave', () => { el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); el.classList.remove('is-on'); });
-      });
       $$('.pill').forEach(b => {
         const qx = gsap.quickTo(b, 'x', { duration: .5, ease: 'power3' }), qy = gsap.quickTo(b, 'y', { duration: .5, ease: 'power3' });
         b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); qx((e.clientX - r.left - r.width / 2) * .25); qy((e.clientY - r.top - r.height / 2) * .35); });

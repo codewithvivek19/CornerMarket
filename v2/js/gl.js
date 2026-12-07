@@ -113,7 +113,7 @@ function ribbon(tex, aspect, opts, shadow = false) {
 function cupPlane(tex, h, bend) {
   const a = tex.image.width / tex.image.height, w = h * a;
   const g = new THREE.PlaneGeometry(w, h, 32, 1), p = g.attributes.position;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i) / (w / 2); p.setZ(i, -bend * x * x); }
+  /* kept flat on purpose: these are 2D photos */
   g.computeVertexNormals();
   tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter;
   const uniforms = { uMap: { value: tex }, uLight: { value: -.35 }, uShadow: { value: 0 } };
@@ -123,10 +123,7 @@ function cupPlane(tex, h, bend) {
       void main(){
         vec4 c = texture2D(uMap, vUv);
         if(c.a < .5) discard;
-        float cyl = 1. - .14 * pow(abs(vX), 2.4);
-        float spec = .13 * exp(-pow((vX - uLight) * 5.5, 2.)) * smoothstep(.12, .7, vUv.y);
-        float ao = mix(.9, 1., smoothstep(0., .14, vUv.y));
-        gl_FragColor = vec4(c.rgb * cyl * ao + spec, 1.);
+        gl_FragColor = vec4(c.rgb, 1.);
         #include <colorspace_fragment>
       }` });
   mat.toneMapped = false;
@@ -259,19 +256,16 @@ async function cupStage(stage, cfg) {
     intro = Math.min(1, intro + dt * .7); const e = 1 - Math.pow(1 - intro, 3);
     ptr.x += (ptr.tx - ptr.x) * .06; ptr.y += (ptr.ty - ptr.y) * .06;
 
-    rig.rotation.y = ptr.x * .32 + Math.sin(t * .5) * .04;
-    rig.rotation.x = ptr.y * .16;
+    rig.rotation.set(0, 0, 0);
     world.position.y = sp * cfg.lift;
     rig.position.z = (1 - e) * -2;
     const T = reduce ? 0 : t;
     cards.forEach((m, i) => {
       const it = m.userData.it, ph = i * 1.7, dir = i % 2 ? -1 : 1;
-      m.position.x = it.pos[0] + ptr.x * (.12 + it.pos[2] * .25);
+      m.position.x = it.pos[0] + ptr.x * (.08 + it.pos[2] * .12);
       m.position.y = it.pos[1] + Math.sin(T * (.85 + i * .12) + ph) * .075 - (1 - e) * (2.4 + i * .4);
       m.rotation.z = (it.rz || 0) + Math.sin(T * .6 + ph) * .035 + dir * sp * .13;
-      m.rotation.y = Math.sin(T * .45 + ph) * .14 + ptr.x * .25;
-      m.rotation.x = Math.sin(T * .5 + ph + 1) * .04;
-      m.userData.mat.uniforms.uLight.value = -.4 - m.rotation.y * 1.6 + ptr.x * .6;
+      m.rotation.y = 0; m.rotation.x = 0;
     });
     sw.mesh.scale.setScalar(.2 + .8 * e); sw.mesh.rotation.y = Math.sin(T * .35) * .07 + sp * .4; sw.time.value = T;
     placeParticles(T);

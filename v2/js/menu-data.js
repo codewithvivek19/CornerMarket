@@ -7,7 +7,7 @@ window.MENU2 = {
     { id: 'breakfast', label: 'Breakfast', title: 'Breakfast & pizzas', note: 'Served from sunup.' },
     { id: 'lunch', label: 'Lunch & dinner', title: 'Lunch & dinner', note: 'Off the flat-top, all afternoon.' },
     { id: 'kitchen', label: 'Kitchen creations', title: 'Kitchen creations', note: 'The bigger plates.' },
-    { id: 'drinks', label: 'Drinks', title: 'Drinks & sweets', note: 'Hot, iced and pressed to order.' },
+    { id: 'drinks', label: 'Drinks & sweets', title: 'Drinks & sweets', note: 'Hot, iced and pressed to order.' },
   ],
   sections: [
     /* ---------------- Breakfast & pizzas ---------------- */

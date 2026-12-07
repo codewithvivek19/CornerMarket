@@ -855,3 +855,134 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
   .pump__g{font-size:80px}
 }
 @media (prefers-reduced-motion:reduce){ .hanger__card,.hanger__key,.pump__live::before{animation:none} }
+
+/* =====================================================================
+   Round 3: flat photos, burger photo, add-to-order, dock, clearer menu bar
+   ===================================================================== */
+/* cards lift (2D) instead of tilting in 3D */
+.card,.mcard{transition:transform .5s var(--ease), box-shadow .5s var(--ease)}
+.card:hover,.mcard:hover{transform:translateY(-6px); box-shadow:0 30px 60px -36px rgba(60,40,15,.45)}
+.card:hover .card__img img{transform:scale(1.04)}
+
+/* burger section: a real photo */
+.inside__photo{margin:0; background:var(--tile)}
+.inside__photo img{width:100%; height:100%; object-fit:cover; animation:breathe 10s ease-in-out infinite}
+.inside__price{position:absolute; left:20px; bottom:20px; display:flex; align-items:center; gap:12px; background:var(--paper); border-radius:16px; padding:10px 16px 10px 12px; box-shadow:0 18px 40px -24px rgba(60,40,15,.5)}
+.inside__price b{font-family:var(--display); font-weight:400; font-size:40px; line-height:1; background:var(--honey); border-radius:12px; padding:6px 10px}
+.inside__price span{font-weight:600; line-height:1.25}
+.layers--static li{opacity:1}
+
+/* add buttons */
+.add{flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:999px; background:var(--ink); color:var(--paper); transition:transform .35s var(--ease), background .3s}
+.add svg,.add-pill svg{width:16px; height:16px}
+.add:hover{transform:scale(1.1)}
+.add.is-added,.add-pill.is-added{background:#2f9e4a; transform:scale(1.12)}
+.add-pill{gap:8px}
+.mrow{grid-template-columns:auto 1fr auto auto}
+.mrow .add{align-self:center}
+.mrow__d{grid-column:1 / -2}
+.maddons span{display:inline-flex; align-items:center; gap:8px; padding-right:6px}
+.maddons .add{width:26px; height:26px}
+.mfeature__copy .add-pill{align-self:flex-start; margin-top:6px}
+.mcard .add-pill{margin-top:16px; background:var(--sage); color:var(--ink)}
+.mstar__copy .add-pill{background:var(--honey); color:var(--ink)}
+.sweet{grid-template-columns:1fr auto auto}
+.sweet .add{width:30px; height:30px}
+.mwings__sizes .ticket{position:relative}
+.mwings__sizes .ticket .add{margin-left:auto}
+.card__foot .add-pill{height:44px; padding:0 18px}
+
+/* header: the menu is the main action */
+.nav__cta--menu{box-shadow:0 10px 24px -12px rgba(19,61,43,.6)}
+
+/* menu bar: parts + the sections inside the part you are reading */
+.mtabs{flex-direction:column; align-items:center; gap:8px}
+.mtabs__short{display:none}
+.mtabs__subs{display:flex; gap:6px; max-width:min(100%,1100px); overflow-x:auto; scrollbar-width:none; pointer-events:auto; padding:2px; scroll-behavior:smooth}
+.mtabs__subs::-webkit-scrollbar{display:none}
+.mtabs__subs a{flex:none; padding:7px 13px; border-radius:999px; font-size:14px; font-weight:500; background:rgba(250,247,240,.9); box-shadow:inset 0 0 0 1px rgba(19,61,43,.14); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); transition:background .3s, color .3s}
+.mtabs__subs a[aria-current]{background:var(--sage); box-shadow:inset 0 0 0 1px rgba(19,61,43,.3)}
+.mpart__index{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:24px}
+.mpart__index a{padding:9px 15px; border-radius:999px; background:var(--paper); font-weight:500; box-shadow:inset 0 0 0 1px rgba(19,61,43,.14); transition:background .3s}
+.mpart__index a:hover{background:var(--sage)}
+.mpart--kitchen .mpart__index a{background:rgba(250,247,240,.08); color:var(--paper); box-shadow:inset 0 0 0 1px rgba(211,222,171,.3)}
+[id]{scroll-margin-top:170px}
+
+/* dock: always there; floating pill on desktop, full bar on phones */
+.dock{position:fixed; z-index:60; left:50%; bottom:22px; translate:-50% 0; display:flex; gap:6px; padding:6px; border-radius:999px; background:rgba(250,247,240,.86); backdrop-filter:blur(16px) saturate(1.3); -webkit-backdrop-filter:blur(16px) saturate(1.3); box-shadow:0 20px 50px -20px rgba(12,37,27,.55), 0 0 0 1px rgba(19,61,43,.1)}
+.dock__btn{display:inline-flex; align-items:center; gap:8px; height:48px; padding:0 18px; border-radius:999px; font-weight:600; font-size:15.5px; color:var(--ink); white-space:nowrap; position:relative; transition:background .3s, transform .35s var(--ease)}
+.dock__btn svg{width:20px; height:20px}
+.dock__btn--menu{background:var(--ink); color:var(--paper)}
+.dock__btn--order{background:var(--sage)}
+.dock__btn--call{background:transparent}
+.dock__btn:hover{transform:translateY(-2px)}
+.dock__count{min-width:22px; height:22px; border-radius:999px; background:var(--ink); color:var(--paper); font-size:12px; display:grid; place-items:center; padding:0 6px}
+.dock:not(.has-items) .dock__count{opacity:.35}
+.dock__total{font-weight:500; color:var(--ink-2)}
+.dock.has-items .dock__btn--order{background:var(--honey)}
+.dock__btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+.otoast{position:fixed; z-index:61; left:50%; bottom:92px; translate:-50% 12px; max-width:calc(100vw - 32px); background:var(--ink); color:var(--paper); padding:11px 18px; border-radius:999px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .35s, translate .45s var(--ease)}
+.otoast.on{opacity:1; translate:-50% 0}
+.foot{padding-bottom:120px}
+
+/* order sheet */
+.osheet{border:0; padding:0; margin:auto 0 0 auto; height:100dvh; max-height:none; width:min(460px,100vw); background:var(--paper); color:var(--ink); box-shadow:-30px 0 80px -30px rgba(0,0,0,.4)}
+.osheet::backdrop{background:rgba(12,37,27,.45); backdrop-filter:blur(3px)}
+.osheet[open]{animation:sheetIn .5s var(--ease)}
+@keyframes sheetIn{from{translate:40px 0; opacity:0}}
+.osheet__in{height:100%; display:flex; flex-direction:column}
+.osheet__head{display:flex; justify-content:space-between; align-items:center; padding:22px 24px; border-bottom:1px solid rgba(19,61,43,.12)}
+.osheet__head h2{font-family:var(--display); font-weight:400; font-size:36px; text-transform:uppercase; margin:0}
+.osheet__x{width:40px; height:40px; border-radius:999px; background:var(--cream); display:grid; place-items:center}
+.osheet__x svg{width:18px; height:18px}
+.osheet__body{flex:1; overflow:auto; padding:8px 24px}
+.osheet__empty{padding:40px 0; display:grid; gap:12px; justify-items:start}
+.osheet__empty b{font-family:var(--display); font-weight:400; font-size:30px; text-transform:uppercase}
+.osheet__empty p{color:var(--muted); line-height:1.6}
+.osheet__plus{display:inline-grid; place-items:center; width:22px; height:22px; border-radius:999px; background:var(--ink); color:var(--paper); font-weight:700}
+.olist{list-style:none; margin:0; padding:0}
+.oitem{display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:14px; padding:16px 0; border-bottom:1px dashed rgba(19,61,43,.18)}
+.oitem__n b{display:block; font-weight:600; line-height:1.3}
+.oitem__n span{font-size:14px; color:var(--muted)}
+.oitem__q{display:flex; align-items:center; gap:4px; background:var(--cream); border-radius:999px; padding:3px}
+.oitem__q button{width:30px; height:30px; border-radius:999px; background:var(--paper); font-weight:700; font-size:17px}
+.oitem__q output{min-width:22px; text-align:center; font-weight:600}
+.oitem__t{font-family:var(--display); font-weight:400; font-size:22px; min-width:64px; text-align:right}
+.osheet__foot{padding:18px 24px 26px; border-top:1px solid rgba(19,61,43,.12); background:var(--cream)}
+.osum{display:flex; justify-content:space-between; align-items:baseline}
+.osum b{font-family:var(--display); font-weight:400; font-size:40px}
+.onote{font-size:14px; color:var(--muted); line-height:1.5; margin:6px 0 14px}
+.oacts{display:grid; gap:8px}
+.oacts .pill{width:100%; gap:8px}
+.oacts .pill svg{width:18px; height:18px}
+.olink{justify-self:center; margin-top:4px; text-decoration:underline; text-underline-offset:3px; color:var(--muted); font-size:14px}
+
+@media (max-width:1199px){
+  .mtabs__full{display:none} .mtabs__short{display:inline}
+}
+@media (max-width:809px){
+  .dock{left:0; right:0; bottom:0; translate:none; border-radius:22px 22px 0 0; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); gap:6px; display:grid; grid-template-columns:1fr 1.25fr .7fr; background:rgba(250,247,240,.94)}
+  .dock__btn{justify-content:center; height:52px; padding:0 10px; font-size:14.5px; gap:6px}
+  .dock__total{display:none}
+  .dock__btn--call span{display:none}
+  .dock__btn--call{background:var(--cream)}
+  .otoast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .foot{padding-bottom:40px}
+  .osheet{width:100vw; height:88dvh; margin:auto 0 0; border-radius:24px 24px 0 0}
+  @keyframes sheetIn{from{translate:0 40px; opacity:0}}
+  .mtabs{top:64px}
+  .mtabs__in{width:100%; display:grid; grid-template-columns:repeat(4,1fr)}
+  .mtabs a{padding:9px 6px; font-size:14px; text-align:center}
+  .mtabs__subs{width:100%}
+  .mrow{column-gap:8px}
+  .mrow .add{width:32px; height:32px}
+  .card__foot .add-pill span{font-size:14px}
+  .inside__price b{font-size:32px}
+  [id]{scroll-margin-top:150px}
+}
+@media (prefers-reduced-motion:reduce){ .inside__photo img{animation:none} .osheet[open]{animation:none} }
+/* menu bar gets a solid backing so chips never float over content */
+.mtabs{background:rgba(250,247,240,.94); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 1px 0 rgba(19,61,43,.1)}
+.hero{padding-bottom:110px}

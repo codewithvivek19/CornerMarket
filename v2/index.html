@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 <link rel="preload" as="image" crossorigin="anonymous" href="../assets/img/hero-cup-coffee.webp">
 <link rel="preload" as="image" crossorigin="anonymous" href="../assets/img/hero-cup-oj.webp">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
@@ -28,7 +28,7 @@
   <div class="nav__in">
     <a class="nav__logo" href="index.html" aria-label="Corner Market &amp; Café, home"><img src="../assets/img/logo.svg" alt="" width="906" height="594"></a>
     <nav class="nav__links" aria-label="Primary"><a href="index.html" aria-current="page">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn <em class="soon-dot">Soon</em></a><a href="menu.html">Café</a><a href="merchandise.html">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a></nav>
-    <a class="pill nav__cta" href="tel:+12765794440">Call to order</a>
+    <a class="pill pill--ink nav__cta nav__cta--menu" href="menu.html">See the full menu</a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
@@ -133,14 +133,13 @@
 <!-- ============ 04 — Inside the burger (WebGL) ============ -->
 <section class="inside" aria-labelledby="inside-h">
   <div class="wrap inside__grid">
-    <div class="inside__visual" data-gl="burger">
-      <canvas class="gl" aria-hidden="true"></canvas>
-      <img class="gl-fallback" src="../assets/img/hero-burger.webp" alt="" aria-hidden="true">
-      <span class="inside__hint" aria-hidden="true">Scroll to stack</span>
-    </div>
+    <figure class="inside__visual inside__photo">
+        <img src="../assets/img/v2/menu-bacon-cheeseburger.webp" alt="A jumbo bacon cheeseburger with melted cheese, lettuce and onion on a soft sesame bun" loading="lazy">
+        <figcaption class="inside__price"><b>$6.75</b><span>Jumbo bacon<br>cheeseburger</span></figcaption>
+      </figure>
     <div class="inside__copy">
       <h2 id="inside-h" class="h2 split"><span class="line">A good burger,</span><span class="line">layer by layer.</span></h2>
-      <ol class="layers">
+      <ol class="layers layers--static">
         <li data-layer="0"><h3>The bun</h3><p>Soft, buttered and toasted on the flat-top.</p></li>
         <li data-layer="1"><h3>The patty</h3><p>A jumbo patty, griddled to order. Cheese if you like.</p></li>
         <li data-layer="2"><h3>The fixings</h3><p>Lettuce, onion, mustard or mayo. Your call.</p></li>
@@ -324,9 +323,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/content.js?v=8" defer></script>
-<script src="js/main.js?v=8" defer></script>
-<script src="js/oj.js?v=8" defer></script>
-<script type="module" src="js/gl.js?v=8"></script>
+<script src="js/content.js?v=9" defer></script>
+<script src="js/main.js?v=9" defer></script>
+<script src="js/oj.js?v=9" defer></script>
+<script src="js/cart.js?v=9" defer></script>
+<script type="module" src="js/gl.js?v=9"></script>
 </body>
 </html>
