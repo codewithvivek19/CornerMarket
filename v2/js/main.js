@@ -73,6 +73,37 @@
   drawer?.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); drawer.hidden = true; } });
   $$('[data-year]').forEach(n => n.textContent = new Date().getFullYear());
 
+  /* ---------- forms (Web3Forms-ready) ---------- */
+  $$('[data-form]').forEach(box => {
+    const form = $('form', box); if (!form) return;
+    const done = $('.form-done', box), err = $('.form-err', box), btn = $('button[type="submit"]', form);
+    const finish = (key, name) => { done.textContent = (done.dataset[key] || '').replace('{name}', name); form.hidden = true; done.hidden = false; done.focus(); };
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); err.hidden = true;
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      if (fd.get('botcheck')) return;
+      const name = String(fd.get('name') || 'friend').trim().split(' ')[0] || 'friend';
+      const cfg = C.forms || {};
+      if (!cfg.endpoint) return finish('off', name);
+      const body = new FormData();
+      for (const [k, v] of fd.entries()) if (k !== 'botcheck') body.append(k, v);
+      body.append('subject', 'Corner Market & Café: ' + (box.dataset.form || 'Website form'));
+      body.append('from_name', 'Corner Market & Café website');
+      if (cfg.accessKey) body.append('access_key', cfg.accessKey);
+      const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+        const r = await fetch(cfg.endpoint, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: ctl.signal });
+        clearTimeout(to);
+        if (!r.ok) throw new Error(r.status);
+        finish('ok', name);
+      } catch (x) {
+        err.textContent = 'That didn’t go through. Please try again, or call +1 276-579-4440.'; err.hidden = false;
+      } finally { btn.disabled = false; btn.textContent = label; }
+    });
+  });
+
   /* ---------- motion ---------- */
   const start = () => {
     const G = window.gsap; if (!G) { $$('.reveal').forEach(n => n.style.cssText = 'opacity:1;transform:none;filter:none'); return; }
@@ -145,6 +176,17 @@
       const o = { v: 0 }, to = +n.dataset.count, suf = n.dataset.suffix || '';
       gsap.to(o, { v: to, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: n, start: 'top 85%', once: true }, onUpdate: () => n.textContent = Math.round(o.v) + suf });
     });
+
+    // fuel gauges sweep, Inn checklist ticks
+    $$('.pump').forEach((p, i) => {
+      const f = $('.gauge__fill', p), n = $('.gauge__needle', p); if (!f) return;
+      const L = f.getTotalLength(); f.style.strokeDasharray = L; f.style.strokeDashoffset = L;
+      const to = [.72, .9, .6][i % 3];
+      gsap.timeline({ scrollTrigger: { trigger: p, start: 'top 85%', once: true } })
+        .to(f, { strokeDashoffset: L * (1 - to), duration: 1.4, ease: 'power3.out' }, .2)
+        .fromTo(n, { rotation: -90, svgOrigin: '60 64' }, { rotation: -90 + 180 * to, svgOrigin: '60 64', duration: 1.4, ease: 'back.out(1.4)' }, .2);
+    });
+    $$('.todo2 li.done').forEach((li, i) => { li.classList.remove('done'); ScrollTrigger.create({ trigger: li, start: 'top 85%', once: true, onEnter: () => setTimeout(() => li.classList.add('done'), 400 + i * 450) }); });
 
     // footer word rises
     gsap.from('.foot__word', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.foot__word', start: 'top 95%', once: true } });

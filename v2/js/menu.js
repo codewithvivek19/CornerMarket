@@ -26,7 +26,7 @@
       return `<article class="mfeature reveal" id="${s.id}">
         <div class="mfeature__art mblock__art">${art(s.img, s.fb, it.n)}</div>
         <div class="mfeature__copy"><span class="tag">${esc(s.title)}</span><h3 class="h2">${esc(it.n)}</h3><p>${esc(it.d || '')}</p><b class="mfeature__p">${money(it.p)}</b></div>
-      </article>`;
+      </article>${s.id === 'oj' ? '<div class="mojv reveal"><h3 class="h3">How to squeeze it yourself</h3><div data-ojv></div></div>' : ''}`;
     }
     return `<article class="mblock${i % 2 ? ' mblock--flip' : ''}${s.compact ? ' mblock--compact' : ''} reveal" id="${s.id}">
       <div class="mblock__art">${art(s.img, s.fb, s.title)}</div>

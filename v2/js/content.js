@@ -3,6 +3,10 @@ window.CORNER = {
   tel: 'tel:+12765794440',
   phone: '+1 276-579-4440',
   img: '../assets/img/',
+  /* Forms: paste a Web3Forms access key to switch them on.
+     endpoint 'https://api.web3forms.com/submit', accessKey '<key from web3forms.com>'.
+     Empty endpoint = forms tell people plainly that nothing was sent and to call. */
+  forms: { endpoint: '', accessKey: '' },
   // Nine counter favorites (the template's nine-card grid). img → assets/img/
   menu: [
     { n: 'One Egg & a Pancake',       d: 'With your choice of bacon or sausage.',            p: '$5.50',  v2: 'menu-egg-pancake', img: 'cut-pancakes.webp' },
