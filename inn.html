@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Inn (coming soon) — Corner Market & Café</title>
+<meta name="description" content="A few quiet rooms upstairs at Corner Market & Café. Coming soon — sign the guest book to hear first.">
+<meta name="theme-color" content="#165234">
+<meta property="og:title" content="The Inn (coming soon) — Corner Market & Café">
+<meta property="og:description" content="A few quiet rooms upstairs at Corner Market & Café. Coming soon — sign the guest book to hear first.">
+<meta property="og:image" content="assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=35">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+<section class="phero">
+  <div class="phero__img"><span data-img="inn-hero" data-alt="" data-attrs='loading="eager" fetchpriority="high"'></span></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>The Inn</span></nav>
+    <h1>Upstairs, <em>coming soon.</em></h1>
+    <p>A few quiet rooms above the café are getting their quilts and mountain-view windows. Not open yet — but you can be first in line.</p>
+    <div class="phero__ctas"><a class="btn" href="#guestbook">Sign the guest book <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+  <div class="scallop-b"></div>
+</section>
+<section class="section inn" aria-labelledby="inn-h"><div class="wrap"><div class="inn__grid">
+      <div>
+        <h2 class="split" id="inn-h">The Inn is <em>still</em> asleep.</h2>
+        <p class="inn__lede" data-reveal>Above the café, a few quiet rooms are getting their quilts, their mountain-view windows and their very first coffee pot. We’re not taking bookings yet — the keys haven’t even been cut.</p>
+        <ul class="todo" aria-label="Before we open">
+          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Pick the paint</span></li>
+          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Hang the porch light</span></li>
+          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Fluff every pillow</span></li>
+          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Cut the room keys</span></li>
+        </ul>
+        
+      </div>
+      <div class="inn__props" aria-hidden="true">
+        <div class="hook"></div>
+        <div class="hanger"><div class="hanger__body"><small>Please do not disturb</small><strong>Rooms still dreaming</strong><p>Sanding floors, ironing curtains, arguing about the wallpaper.</p><span class="stk" data-sticker="moon"></span></div></div>
+        <div class="keyfob"><div class="keyfob__ring"></div><div class="keyfob__tag"><span>Room</span><b>No. 1</b><span>The Corner Inn</span></div>
+          <svg class="keyfob__key" viewBox="0 0 30 84"><rect x="11" y="0" width="8" height="70" rx="3" fill="currentColor"/><path d="M19 52h8v6h-8zM19 62h6v6h-6z" fill="currentColor"/></svg></div>
+      </div>
+    </div></div></section>
+<section class="section" id="guestbook"><div class="wrap">
+  <div class="formbox" data-form="Inn guest book" data-reveal>
+    <div><h3>Sign the guest book.</h3><p>Leave your name and we’ll send word the day the first key turns — before anyone else hears.</p></div>
+    <form class="form">
+      <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Jo Hiker" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" placeholder="jo@trailmail.com" required></label>
+      <input class="hp" type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--forest" type="submit">Save me a room <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="form-err full" role="alert" hidden></p>
+    </form>
+    <p class="form-done" role="status" tabindex="-1" data-ok="You’re in the book, {name}. We’ll send word the day the first key turns." data-off="Thanks, {name}! Online sign-ups aren’t switched on yet, so nothing was sent — call +1 276-579-4440 and we’ll write your name in the guest book."></p>
+  </div>
+</div></section>
+<section class="section--tight"><div class="wrap">
+  <div class="cta" data-reveal>
+    <div><h2 class="split">Stop by while we build.</h2><p>The café, market and pumps are open downstairs.</p>
+      <div class="cta__btns" style="margin-top:22px"><a class="btn btn--forest" href="tel:+12765794440"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call +1 276-579-4440</a><a class="btn btn--cream" href="https://www.google.com/maps/search/?api=1&query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> Directions</a></div></div>
+    <img src="assets/img/cut-burger.webp" alt="" loading="lazy">
+  </div>
+</div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="assets/js/data.js?v=33" defer></script>
+<script src="assets/js/stickers.js?v=30" defer></script>
+<script src="assets/js/layout.js?v=30" defer></script>
+<script src="assets/js/components.js?v=30" defer></script>
+<script src="assets/js/motion.js?v=30" defer></script>
+</body>
+</html>

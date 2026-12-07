@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-21T12:00:00Z",
+  "title": "Design System: Corner Market & Café",
+  "extensions": {
+    "colorMeta": {
+      "forest": { "role": "primary", "displayName": "Forest", "canonical": "#165234", "tonalRamp": ["#071a11", "#0d3322", "#165234", "#2b6644", "#4f8a5c", "#86b08a", "#b8cea0", "#e4ecd8"] },
+      "mustard": { "role": "secondary", "displayName": "Mustard", "canonical": "#f3b63a", "tonalRamp": ["#5c3f05", "#8a5f0b", "#b97f12", "#d99a1b", "#f3b63a", "#f7c96a", "#fbdc9c", "#fdf0d2"] },
+      "tomato": { "role": "tertiary", "displayName": "Tomato", "canonical": "#d6522d", "tonalRamp": ["#3d140a", "#6b2412", "#9c3519", "#d6522d", "#e27a5c", "#eca18a", "#f5c8b9", "#fbeae4"] },
+      "cream": { "role": "neutral", "displayName": "Flour-sack Cream", "canonical": "#fbf4e3", "tonalRamp": ["#3b3524", "#6b6247", "#9d916d", "#c9bc94", "#e7dbb8", "#f3e6c8", "#fbf4e3", "#fffaf0"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Lilita One Display", "purpose": "Hero headline and section headings." },
+      "body": { "displayName": "Figtree Text", "purpose": "All running text, labels and controls." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 18px 40px -20px rgba(13,51,34,.45), 0 2px 6px -2px rgba(13,51,34,.18)", "purpose": "Raised paper surfaces: forms, ticket, visit card, fixed header." },
+      { "name": "stack", "value": "0 34px 60px -30px rgba(0,0,0,.6)", "purpose": "Card stacks in the How to order deck." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(.22,1,.36,1)", "purpose": "Reveals, header, overlays." },
+      { "name": "spring", "value": "cubic-bezier(.34,1.56,.64,1)", "purpose": "Template-style playful hovers on pills and stickers." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "700px" }, { "name": "hero-desktop", "value": "900px" }, { "name": "lg", "value": "1000px" }, { "name": "nav", "value": "1180px" }
+    ]
+  },
+  "components": [
+    { "name": "Scalloped Primary Button", "kind": "button", "refersTo": "button-primary", "description": "The template's scalloped pill; primary action.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Explore the menu</a>",
+      "css": ".ds-btn{--b:5px;position:relative;display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;color:#0d3322;font-family:'Lilita One',sans-serif;font-size:18px;text-decoration:none;isolation:isolate;transition:rotate .5s cubic-bezier(.34,1.56,.64,1)}.ds-btn::before{content:'';position:absolute;inset:0;z-index:-1;background:#f3b63a;border-radius:999px;-webkit-mask:radial-gradient(circle var(--b) at 50% var(--b),#000 96%,#0000) 0 0/calc(var(--b)*2.4) calc(var(--b)*2) repeat-x,radial-gradient(circle var(--b) at 50% var(--b),#000 96%,#0000) 0 100%/calc(var(--b)*2.4) calc(var(--b)*2) repeat-x,linear-gradient(#000 0 0) center/100% calc(100% - var(--b)*1.6) no-repeat;transition:scale .5s cubic-bezier(.34,1.56,.64,1)}.ds-btn:hover{rotate:-1.5deg}.ds-btn:hover::before{scale:1.06}.ds-btn:focus-visible{outline:3px solid #f3b63a;outline-offset:3px}" },
+    { "name": "Price Tag", "kind": "chip", "refersTo": "price-tag", "description": "Mustard pill overlapping a product card.",
+      "html": "<span class=\"ds-price\">$6.75</span>",
+      "css": ".ds-price{display:inline-block;background:#f3b63a;color:#0d3322;font-family:'Lilita One',sans-serif;font-size:18px;padding:6px 15px;border-radius:999px;box-shadow:0 0 0 4px #fbf4e3;font-variant-numeric:tabular-nums}" },
+    { "name": "Builder Option Chip", "kind": "chip", "refersTo": "option-chip", "description": "Toggle for toppings, crust, dips.",
+      "html": "<button class=\"ds-opt\" aria-pressed=\"true\"><span class=\"sw\"></span>Mustard</button>",
+      "css": ".ds-opt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 15px 9px 11px;border-radius:999px;border:2px solid rgba(251,244,227,.28);background:#165234;color:#fbf4e3;font:700 15px Figtree,sans-serif}.ds-opt .sw{width:18px;height:18px;border-radius:50%;background:#e8b400}.ds-opt[aria-pressed=true]{background:#f3b63a;color:#0d3322;border-color:#f3b63a}.ds-opt:focus-visible{outline:3px solid #f3b63a;outline-offset:3px}" },
+    { "name": "Underline Field", "kind": "input", "refersTo": "card-paper", "description": "Form field on paper surfaces.",
+      "html": "<label class=\"ds-field\">Your name<input placeholder=\"Jo Hiker\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:6px;font:700 15px Figtree,sans-serif;color:#165234}.ds-field input{border:0;border-bottom:2.5px solid #165234;background:transparent;padding:8px 2px 10px;font:19px Figtree,sans-serif;color:#132b1d}.ds-field input:focus{outline:none;border-bottom-color:#d6522d}" },
+    { "name": "Product Card", "kind": "card", "refersTo": "price-tag", "description": "Cutout on a radial forest square with overlapping price.",
+      "html": "<article class=\"ds-card\"><div class=\"img\"></div><span class=\"ds-price\">$6.50</span><h3>Steak &amp; Cheese Hoagie</h3></article>",
+      "css": ".ds-card{width:300px;text-align:center}.ds-card .img{aspect-ratio:1/.82;border-radius:28px;background:radial-gradient(85% 85% at 50% 28%,#2f7b50,#165234 58%,#0d3322)}.ds-card .ds-price{display:inline-block;margin-top:-18px;position:relative;background:#f3b63a;color:#0d3322;font-family:'Lilita One',sans-serif;padding:6px 15px;border-radius:999px;box-shadow:0 0 0 4px #fbf4e3}.ds-card h3{font-family:'Lilita One',sans-serif;font-weight:400;font-size:26px;color:#132b1d;margin:12px 0 0}" }
+  ],
+  "narrative": {
+    "northStar": "The Corner Stage",
+    "overview": "A remix of the Sunday Crumb template in the menu's forest and mustard: one food object staged on a lit green backdrop, a ribbon looping around it, scalloped pills and sticker art, built mobile-first for travellers deciding whether to pull over.",
+    "keyCharacteristics": ["Staged cutout hero with front/back ribbon", "Scalloped pills and section edges", "Owner's own menu photography", "3D order builder with live menu prices", "Giant C-cup-RNER footer wordmark"],
+    "rules": [
+      { "name": "One Action Colour", "body": "Mustard is for actions and prices only.", "section": "colors" },
+      { "name": "Green Fields", "body": "Forest fills whole regions; it is never a border accent.", "section": "colors" },
+      { "name": "One Display Voice", "body": "Lilita One for display, Figtree for everything else; no mono, no tracked caps.", "section": "typography" }
+    ],
+    "dos": ["Do trace every price to the printed menu", "Do label placeholder facts honestly", "Do use cutouts of the owner's own food photos"],
+    "donts": ["Don't mention events", "Don't add eyebrows or kickers", "Don't use hard offset shadows", "Don't show computed open/closed before hours are confirmed"]
+  }
+}
