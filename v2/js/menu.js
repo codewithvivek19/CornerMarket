@@ -143,6 +143,10 @@
   M.sections.forEach(s => { const el = document.getElementById(s.id); if (el) secIO.observe(el); });
   requestAnimationFrame(() => setInk(links[0]));
   addEventListener('resize', () => setInk($('a[aria-current]', tabs)));
+  // sticky art sits just under the header + menu bar, whatever their real height
+  const navEl = $('.nav'), barEl = $('.mtabs');
+  const setStick = () => document.documentElement.style.setProperty('--stick', (navEl ? navEl.offsetHeight : 80) + (barEl ? barEl.offsetHeight : 0) + 18 + 'px');
+  setStick(); addEventListener('resize', setStick); new ResizeObserver(setStick).observe(barEl || document.body);
 
   /* ---------- pizza calories (and what gets added to the order) ---------- */
   const pz = M.sections.find(s => s.kind === 'pizza'), pEl = $('.mpizza');

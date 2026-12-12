@@ -12,7 +12,7 @@
 <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 <link rel="preload" as="image" crossorigin="anonymous" href="../assets/img/hero-cup-coffee.webp">
 <link rel="preload" as="image" crossorigin="anonymous" href="../assets/img/hero-cup-oj.webp">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
@@ -44,8 +44,6 @@
     <h1 id="hero-h" class="hero__h"><span class="line">Good food.</span><span class="line">Full tanks.</span></h1>
     <canvas class="gl" aria-hidden="true"></canvas>
     <img class="gl-fallback" src="../assets/img/hero-cup-oj.webp" alt="" aria-hidden="true">
-    <span class="sticker sticker--label hero__label" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg>Eat in or to go</span>
-    <span class="seal hero__seal" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="seal-c" d="M50 50 m-34 0 a34 34 0 1 1 68 0 a34 34 0 1 1 -68 0"/></defs><text><textPath href="#seal-c">Corner · Corner · Corner · </textPath></text></svg><i><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg></i></span>
   </div>
   <p class="hero__sub">Breakfast at sunup, jumbo burgers by noon and a 12" pizza when the day’s done.</p>
   <div class="hero__ctas"><a class="pill pill--ink" href="menu.html">See the café menu</a><a class="pill" href="find-us.html">Get directions</a></div>
@@ -283,8 +281,6 @@
     <img class="gl-fallback" src="../assets/img/hero-cup-coffee.webp" alt="" aria-hidden="true">
     <span class="psticker psticker--a" aria-hidden="true"><img src="../assets/img/social-burger.jpg" alt=""></span>
     <span class="psticker psticker--b" aria-hidden="true"><img src="../assets/img/social-cone.jpg" alt=""></span>
-    <span class="sticker sticker--paper cta__label" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg>The lunch stop</span>
-    <span class="seal cta__seal" aria-hidden="true"><svg viewBox="0 0 100 100"><text><textPath href="#seal-c">Corner · Corner · Corner · </textPath></text></svg><i><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg></i></span>
   </div>
   <p class="cta__sub reveal">Eggs, a jumbo burger or a 12" pizza. What are you having?</p>
   <a class="pill reveal" href="tel:+12765794440">Call +1 276-579-4440</a>
@@ -303,7 +299,12 @@
       <div class="foot__col"><h3>Visit</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="tel:+12765794440">+1 276-579-4440</a><span class="foot__muted">Hours being confirmed. Call ahead.</span></div>
     </div>
     <div class="foot__word" aria-hidden="true">Corner</div>
-    <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · Mouth of Wilson, Virginia</p>
+    <div class="foot__stub">
+      <span class="foot__no"><small>Ticket</small>No. 4013</span>
+      <p class="foot__line"><span>It’s <b data-local-time>now</b> on Troutdale Hwy.</span><span class="foot__status" data-local-mood>The coffee’s on.</span></p>
+      <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · Mouth of Wilson, Virginia · Pull over, fill up, eat well.</p>
+      <a class="foot__up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </div>
 </footer>
 
@@ -323,10 +324,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/content.js?v=9" defer></script>
-<script src="js/main.js?v=9" defer></script>
-<script src="js/oj.js?v=9" defer></script>
-<script src="js/cart.js?v=9" defer></script>
-<script type="module" src="js/gl.js?v=9"></script>
+<script src="js/content.js?v=10" defer></script>
+<script src="js/main.js?v=10" defer></script>
+<script src="js/oj.js?v=10" defer></script>
+<script src="js/cart.js?v=10" defer></script>
+<script type="module" src="js/gl.js?v=10"></script>
 </body>
 </html>

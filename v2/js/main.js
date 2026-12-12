@@ -72,6 +72,15 @@
   });
   drawer?.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); drawer.hidden = true; } });
   $$('[data-year]').forEach(n => n.textContent = new Date().getFullYear());
+  // footer stub: live time on Troutdale Hwy (America/New_York) and a line for the hour
+  const tEl = $('[data-local-time]'), mEl = $('[data-local-mood]');
+  const tick = () => {
+    const now = new Date();
+    if (tEl) tEl.textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).toLowerCase();
+    const h = +now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' });
+    if (mEl) mEl.textContent = h < 5 ? 'The ridge is asleep. Call ahead for hours.' : h < 11 ? 'Biscuits and gravy weather.' : h < 15 ? 'Lunch on the flat-top.' : h < 19 ? 'A cone for the road?' : 'Last call for a 12" pizza? Call ahead.';
+  };
+  tick(); setInterval(tick, 30000);
 
   /* ---------- forms (Web3Forms-ready) ---------- */
   $$('[data-form]').forEach(box => {

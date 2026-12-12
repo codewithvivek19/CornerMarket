@@ -53,7 +53,7 @@ async function tapeTexture(text) {
 }
 
 function ribbon(tex, aspect, opts, shadow = false) {
-  const LEN = 16, W = opts.width, SEG = 360;
+  const LEN = 44, W = opts.width, SEG = 900;
   const geo = new THREE.PlaneGeometry(LEN, 1, SEG, 1);
   const uniforms = {
     uMap: { value: tex }, uTime: { value: 0 }, uOffset: { value: 0 },
@@ -136,45 +136,54 @@ function cupPlane(tex, h, bend) {
 }
 
 /* glossy coffee splash — a crescent sheet: wide in the arc's plane, thin in depth,
-   swelling and tapering along its length, espresso to caramel */
-function swirl(env, pts, wMax, colors) {
+   swelling and tapering along its length, espresso to caramel, with a ripple that
+   travels along the stream so it reads as liquid in motion. */
+function swirl(env, pts, wMax, colors, o = {}) {
   const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'catmullrom', .5);
-  const TS = 280, RS = 28;
+  const TS = o.ts || 320, RS = 28, th0 = o.th ?? .06;
   const geo = new THREE.TubeGeometry(curve, TS, 1, RS, false), pos = geo.attributes.position;
   const fr = curve.computeFrenetFrames(TS, false);
-  const col = new Float32Array(pos.count * 3), cA = new THREE.Color(colors[0]), cB = new THREE.Color(colors[1]), cc = new THREE.Color();
+  const col = new Float32Array(pos.count * 3), uu = new Float32Array(pos.count);
+  const cA = new THREE.Color(colors[0]), cB = new THREE.Color(colors[1]), cC = new THREE.Color(colors[2] || '#f3d2a2'), cc = new THREE.Color();
   for (let i = 0; i <= TS; i++) {
     const u = i / TS, c = curve.getPointAt(u), N = fr.normals[i], Bn = fr.binormals[i];
-    const env1 = Math.pow(Math.sin(Math.PI * u), .55);
-    const w = wMax * env1 * (.62 + .38 * Math.sin(u * 13 + .6) ** 2), th = .06 + .05 * env1;
+    const env1 = Math.pow(Math.sin(Math.PI * u), o.taper ?? .55);
+    const w = wMax * env1 * (.62 + .38 * Math.sin(u * (o.lobes || 13) + .6) ** 2), th = th0 + .05 * env1;
     for (let j = 0; j <= RS; j++) {
       const a = j / RS * Math.PI * 2, k = i * (RS + 1) + j;
       const wav = 1 + .12 * Math.sin(a * 3 + u * 40);
       const off = N.clone().multiplyScalar(Math.cos(a) * w * wav).add(Bn.clone().multiplyScalar(Math.sin(a) * th));
       pos.setXYZ(k, c.x + off.x, c.y + off.y, c.z + off.z);
-      cc.copy(cA).lerp(cB, .5 + .5 * Math.sin(u * 9 + Math.cos(a) * 1.6)); col.set([cc.r, cc.g, cc.b], k * 3);
+      // espresso core, caramel body, a creamy crest along the outer lip
+      cc.copy(cA).lerp(cB, .5 + .5 * Math.sin(u * 9 + Math.cos(a) * 1.6));
+      cc.lerp(cC, Math.max(0, Math.cos(a)) ** 8 * .32);
+      col.set([cc.r, cc.g, cc.b], k * 3); uu[k] = u;
     }
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  geo.setAttribute('aU', new THREE.BufferAttribute(uu, 1));
   geo.computeVertexNormals();
-  const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .05, envMap: env, envMapIntensity: 1.45, sheen: .25, sheenColor: new THREE.Color('#ffd9a8') });
-  const time = { value: 0 };
+  const mat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .1, metalness: 0, clearcoat: 1, clearcoatRoughness: .04, envMap: env, envMapIntensity: 1.6, sheen: .35, sheenColor: new THREE.Color('#ffe2b8'), ior: 1.35 });
+  const time = { value: 0 }, speed = o.speed || 1;
   mat.onBeforeCompile = sh => {
     sh.uniforms.uTime = time;
-    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+    sh.vertexShader = 'uniform float uTime;\nattribute float aU;\n' + sh.vertexShader.replace('#include <begin_vertex>',
       `#include <begin_vertex>
-       float wob = sin(position.y * 3.1 + uTime * 1.7 + position.x * 2.3) * .03 + sin(position.x * 5.7 - uTime * 2.3) * .015;
-       transformed += normal * wob;`);
+       float flow = sin(aU * 26.0 - uTime * ${(3.2 * speed).toFixed(2)}) * .045 + sin(aU * 61.0 - uTime * ${(5.1 * speed).toFixed(2)}) * .018;
+       float wob = sin(position.y * 3.1 + uTime * 1.7 + position.x * 2.3) * .02;
+       transformed += normal * (flow * sin(3.14159 * aU) + wob);`);
   };
   return { mesh: new THREE.Mesh(geo, mat), curve, time };
 }
 
 function beanGeometry() {
-  const g = new THREE.SphereGeometry(1, 28, 18), p = g.attributes.position;
+  const g = new THREE.SphereGeometry(1, 40, 28), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     let x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-    if (z > 0) z -= .55 * Math.exp(-(x * x) / .012) * z;   // the crease
-    p.setXYZ(i, x * .62, y, z * .42);
+    const crease = x - .12 * Math.sin(y * 2.6);                 // S-curved centre line
+    if (z > 0) z -= .62 * Math.exp(-(crease * crease) / .009) * z; // the groove
+    z *= 1 - .08 * y * y;                                      // flatter at the ends
+    p.setXYZ(i, x * .64, y, z * .46);
   }
   g.computeVertexNormals(); return g;
 }
@@ -210,23 +219,59 @@ async function cupStage(stage, cfg) {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, .7), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
   shadow.position.set(-.1, -2.12, -.6); shadow.material.opacity = .7; rig.add(shadow);
 
-  const sw = swirl(env, [[-1.55, -1.9, .75], [-2.05, -.75, .3], [-1.7, .45, -.45], [-.55, 1.15, -.85], [.85, 1.05, -.75], [1.75, .25, -.15], [1.8, -.85, .5]], .36, cfg.swirl);
-  rig.add(sw.mesh);
+  const sw = swirl(env, [[-1.45, -2.05, .8], [-2.1, -1.0, .45], [-1.95, .2, -.2], [-1.15, 1.1, -.8], [.2, 1.45, -.95], [1.45, 1.05, -.7], [2.05, .1, -.1], [1.85, -1.0, .55], [1.2, -1.75, .95]], .38, cfg.swirl, { ts: 380 });
+  const sw2 = swirl(env, [[-1.75, -1.5, .9], [-2.35, -.35, .3], [-1.9, .9, -.4], [-1.1, 1.55, -.7]], .12, cfg.swirl, { th: .035, lobes: 7, speed: 1.3 });
+  const sw3 = swirl(env, [[1.3, 1.5, -.6], [2.25, .75, -.1], [2.35, -.4, .4], [1.9, -1.35, .9]], .1, cfg.swirl, { th: .03, lobes: 6, speed: 1.2 });
+  rig.add(sw.mesh, sw2.mesh, sw3.mesh);
 
-  // beans + droplets
-  const beanM = new THREE.MeshStandardMaterial({ color: '#4b2a19', roughness: .42, envMap: env });
-  const beans = new THREE.InstancedMesh(beanGeometry(), beanM, 12); rig.add(beans);
-  const dropM = new THREE.MeshPhysicalMaterial({ color: cfg.drop, roughness: .08, clearcoat: 1, envMap: env });
-  const drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), dropM, 14); rig.add(drops);
+  // ---- coffee beans: wide spread across the full stage, flying in one by one like
+  //      letters assembling, scattering outward as you scroll, re-forming on the way back
+  const beanM = new THREE.MeshPhysicalMaterial({ roughness: .36, clearcoat: .55, clearcoatRoughness: .35, envMap: env, envMapIntensity: .9 });
+  const NB = 34;
+  const beans = new THREE.InstancedMesh(beanGeometry(), beanM, NB); world.add(beans);
   let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const B = [[-2.3, -1.55, .9], [-1.95, -1.95, 1.0], [-1.6, -2.1, .7], [1.7, -1.85, .9], [2.05, -1.55, .6], [-2.5, .35, .2], [2.45, .95, -.2], [-.2, -2.15, 1.1], [.55, -2.05, 1.2], [1.25, -2.15, .9], [-2.75, -.8, .6], [2.6, -.4, .4]]
-    .map(p => ({ p, r: [rnd() * 6, rnd() * 6, rnd() * 6], s: .085 + rnd() * .05, sp: .3 + rnd() * .6, ph: rnd() * 6 }));
-  const D = Array.from({ length: 14 }, () => { const u = .05 + rnd() * .9, c = sw.curve.getPointAt(u); return { p: [c.x + (rnd() - .5) * .7, c.y + (rnd() - .5) * .7, c.z + (rnd() - .5) * .4], s: .025 + rnd() * .045, ph: rnd() * 6 }; });
+  const roast = ['#3a1f12', '#4b2a19', '#5a321d', '#6b3b20', '#2f190e'];
+  const B = Array.from({ length: NB }, (_, i) => {
+    const side = i % 2 ? 1 : -1, depth = rnd();
+    const z = depth < .35 ? -1.6 + rnd() * .6 : depth < .8 ? -.2 + rnd() * .9 : 1.1 + rnd() * .9;  // back / mid / front
+    // spread: x across the whole width (filled in at layout), y over the lower 2/3, kept off the cup faces
+    const fx = side * (.18 + rnd() * .82), fy = -1 + rnd() * 1.55;
+    const sc = (z > 1 ? .13 : z < -.8 ? .07 : .095) * (.8 + rnd() * .45);
+    return { fx, fy, z, sc, home: new THREE.Vector3(), from: new THREE.Vector3(), r: [rnd() * 6, rnd() * 6, rnd() * 6], spin: (rnd() - .5) * 2, sp: .3 + rnd() * .6, ph: rnd() * 6, delay: .15 + i * .045 + rnd() * .2, out: new THREE.Vector3((rnd() - .5) * 2 + side * 1.6, 1.2 + rnd() * 1.6, (rnd() - .2) * 2) };
+  });
+  B.forEach((b, i) => beans.setColorAt(i, new THREE.Color(roast[i % roast.length]).offsetHSL(0, 0, (rnd() - .5) * .04)));
+  const placeHomes = halfW => {
+    B.forEach(b => {
+      let x = b.fx * halfW * (b.z > 1 ? .78 : .98), y = b.fy * 2.2 - .2;
+      if (Math.abs(x) < 1.9 && y > -1.6 && b.z > -.6) x = Math.sign(x || 1) * (1.9 + Math.abs(x) * .4); // keep the cup faces clear
+      b.home.set(x, y, b.z);
+      b.from.set(x + Math.sign(x || 1) * (halfW * .8 + 2), y - 1.5 - rnd() * 2.5, b.z + 2);
+    });
+  };
+  // a few juice droplets breaking off the splash ends, drifting outward and fading back in
+  const dropM = new THREE.MeshPhysicalMaterial({ color: cfg.drop, roughness: .06, clearcoat: 1, envMap: env, transparent: true });
+  const NDROP = 18, drops = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), dropM, NDROP); rig.add(drops);
   const o = new THREE.Object3D();
-  const placeParticles = t => {
-    B.forEach((b, i) => { o.position.set(b.p[0] + ptr.x * (b.p[2] + .4) * .35, b.p[1] + Math.sin(t * b.sp + b.ph) * .1 - ptr.y * b.p[2] * .2, b.p[2]); o.rotation.set(b.r[0] + t * .2 * b.sp, b.r[1] + t * .3 * b.sp, b.r[2]); o.scale.setScalar(b.s); o.updateMatrix(); beans.setMatrixAt(i, o.matrix); });
-    D.forEach((d, i) => { o.position.set(d.p[0] + ptr.x * (d.p[2] + .4) * .3, d.p[1] + Math.sin(t * .9 + d.ph) * .07, d.p[2]); o.rotation.set(0, 0, 0); o.scale.setScalar(d.s); o.updateMatrix(); drops.setMatrixAt(i, o.matrix); });
+  const ease = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+  let introT = 0;
+  const placeParticles = (t, sp) => {
+    B.forEach((b, i) => {
+      const k = reduce ? 1 : ease((introT - b.delay) / 1.1);           // fly-in, staggered
+      const sct = reduce ? 0 : Math.pow(sp, 1.4);                       // scroll scatter
+      o.position.lerpVectors(b.from, b.home, k).addScaledVector(b.out, sct * 2.2);
+      o.position.x += ptr.x * (b.z + 1.8) * .22;
+      o.position.y += Math.sin(t * b.sp + b.ph) * .08 * k - ptr.y * b.z * .12;
+      o.rotation.set(b.r[0] + t * .18 * b.spin + (1 - k) * 6, b.r[1] + t * .25 * b.spin, b.r[2] + sct * 4 * b.spin);
+      o.scale.setScalar(b.sc * (.4 + .6 * k)); o.updateMatrix(); beans.setMatrixAt(i, o.matrix);
+    });
+    for (let i = 0; i < NDROP; i++) {
+      const end = i % 2 ? 1 : 0, c = sw.curve.getPointAt(end ? .985 : .015), tg = sw.curve.getTangentAt(end ? .985 : .015).multiplyScalar(end ? 1 : -1);
+      const life = ((t * .35 + i * .137) % 1), j = Math.floor(i / 2);
+      o.position.copy(c).addScaledVector(tg, .12 + life * (.5 + j * .05)); o.position.y -= life * life * .5;
+      o.rotation.set(0, 0, 0); o.scale.setScalar((.045 - j * .003) * (1 - life * .6)); o.updateMatrix(); drops.setMatrixAt(i, o.matrix);
+    }
     beans.instanceMatrix.needsUpdate = drops.instanceMatrix.needsUpdate = true;
+    if (beans.instanceColor) beans.instanceColor.needsUpdate = false;
   };
 
   const tOpts = { width: .36, slope: .225, y0: .55, zAmp: 1.05, phase: -.35 };
@@ -243,6 +288,7 @@ async function cupStage(stage, cfg) {
     rig.scale.setScalar(k); rig.position.y = narrow ? -.46 : 0;
     tape.scale.setScalar(narrow ? .8 : 1); tape.position.y = narrow ? -.5 : 0;
     tapeShadow.scale.copy(tape.scale); tapeShadow.position.y = tape.position.y - .13;
+    placeHomes(2.5 * aspectNow);
   };
   new ResizeObserver(layout).observe(stage); layout();
 
@@ -267,8 +313,9 @@ async function cupStage(stage, cfg) {
       m.rotation.z = (it.rz || 0) + Math.sin(T * .6 + ph) * .035 + dir * sp * .13;
       m.rotation.y = 0; m.rotation.x = 0;
     });
-    sw.mesh.scale.setScalar(.2 + .8 * e); sw.mesh.rotation.y = Math.sin(T * .35) * .07 + sp * .4; sw.time.value = T;
-    placeParticles(T);
+    introT += dt;
+    [sw, sw2, sw3].forEach((w, i) => { w.mesh.scale.setScalar(.2 + .8 * ease((introT - .2 - i * .25) / 1.2)); w.mesh.rotation.y = Math.sin(T * .35 + i) * .07 + sp * .4; w.time.value = T; });
+    placeParticles(T, sp);
 
     if (!reduce) off += dt * .05 + Math.abs(vel) * .0009;
     tape.material.uniforms.uOffset.value = off;
@@ -378,10 +425,10 @@ function boot() {
   if (!ok) { stages.forEach(s => s.classList.add('no-gl')); return; }
   stages.forEach(s => {
     const kind = s.dataset.gl;
-    const run = kind === 'hero' ? cupStage(s, { tape: 'Breakfast · Burgers · Pizza · Fresh OJ ✦ ', swirl: ['#4a2412', '#c58a52'], drop: '#f39a1e', shadow: '90,55,25', lift: 1.6, twist: .16 })
-      : kind === 'menu' ? cupStage(s, { tape: 'Breakfast · Lunch · Dinner · Sweets ✦ ', swirl: ['#4a2412', '#c58a52'], drop: '#f39a1e', shadow: '90,55,25', lift: 1.4, twist: .14,
+    const run = kind === 'hero' ? cupStage(s, { tape: 'Breakfast · Burgers · Pizza · Fresh OJ ✦ ', swirl: ['#2e1408', '#7d4520', '#c08350'], drop: '#f39a1e', shadow: '90,55,25', lift: 1.6, twist: .16 })
+      : kind === 'menu' ? cupStage(s, { tape: 'Breakfast · Lunch · Dinner · Sweets ✦ ', swirl: ['#2e1408', '#7d4520', '#c08350'], drop: '#f39a1e', shadow: '90,55,25', lift: 1.4, twist: .14,
           items: [ { src: 'hero-burger.webp', h: 2.5, pos: [-.95, -.95, -.2], rz: .04, bend: .12 }, { src: 'hero-cup-oj.webp', h: 3.3, pos: [.75, -.5, .3], rz: -.07, bend: .26 } ] })
-      : kind === 'cta' ? cupStage(s, { tape: 'Pull over · Fill up · Eat well ✦ ', swirl: ['#5a2c15', '#d49a5e'], drop: '#f5a524', shadow: '0,0,0', lift: .9, twist: -.12 })
+      : kind === 'cta' ? cupStage(s, { tape: 'Pull over · Fill up · Eat well ✦ ', swirl: ['#33170a', '#8a4d25', '#c98d58'], drop: '#f5a524', shadow: '0,0,0', lift: .9, twist: -.12 })
       : Promise.resolve(burgerStage(s));
     Promise.resolve(run).catch(err => { console.warn('WebGL stage failed', kind, err); s.classList.add('no-gl'); });
   });
