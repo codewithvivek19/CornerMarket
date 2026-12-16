@@ -111,41 +111,55 @@
 
 <!-- ============ Ice cream ============ -->
 <section class="ice" id="ice-cream" aria-labelledby="ice-h">
-  <div class="wrap ice__grid">
-    <figure class="ice__photo reveal">
-      <img src="../assets/img/v2/ice-hero.webp" onerror="this.onerror=null;this.src='../assets/img/icecream-hero.jpg'" alt="A tall hand-dipped ice cream cone against green hills" loading="lazy">
-      <span class="sticker sticker--label ice__sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>Hand-dipped</span>
-    </figure>
-    <div class="ice__copy">
-      <span class="tag reveal">Ice cream</span>
-      <h2 id="ice-h" class="h2 split"><span class="line">Hand-dipped.</span><span class="line">Stacked high.</span></h2>
-      <p class="lede reveal">Pick your cone, pick your scoops, and ask what’s in the case today.</p>
+  <span class="ice__blob ice__blob--a" aria-hidden="true"></span><span class="ice__blob ice__blob--b" aria-hidden="true"></span><span class="ice__blob ice__blob--c" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="ice__head">
+      <span class="tag reveal">Ice cream counter</span>
+      <h2 id="ice-h" class="h1x split center"><span class="line">Hand-dipped.</span><span class="line">Stacked high.</span></h2>
+      <p class="lede center reveal">A cone for the road or a treat after the trail. Pick your cone, pick your scoops, and ask what’s in the case today.</p>
+    </div>
+    <div class="ice__grid">
+      <figure class="ice__photo reveal">
+        <img src="../assets/img/v2/ice-hero.webp" onerror="this.onerror=null;this.src='../assets/img/icecream-hero.jpg'" alt="A tall hand-dipped ice cream cone against green hills" loading="lazy">
+        <span class="sticker sticker--label ice__sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>Hand-dipped daily</span>
+        <span class="ice__seal" aria-hidden="true"><b>1–3</b><small>scoops</small></span>
+      </figure>
       <div class="cone-ui reveal" data-cone>
         <div class="cone-ui__stage" aria-hidden="true">
-          <svg viewBox="0 0 200 300" class="cone-ui__svg">
+          <span class="cone-ui__glow"></span>
+          <svg viewBox="0 0 200 320" class="cone-ui__svg">
+            <defs><pattern id="waffle" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" stroke="#c4782c" stroke-width="2.4"/></pattern>
+              <radialGradient id="s1" cx=".35" cy=".3"><stop offset="0" stop-color="#a26a45"/><stop offset="1" stop-color="#6d3f24"/></radialGradient>
+              <radialGradient id="s2" cx=".35" cy=".3"><stop offset="0" stop-color="#f8c2ca"/><stop offset="1" stop-color="#e58a99"/></radialGradient>
+              <radialGradient id="s3" cx=".35" cy=".3"><stop offset="0" stop-color="#fff6e2"/><stop offset="1" stop-color="#ecd7a8"/></radialGradient></defs>
             <g class="cone-ui__scoops">
-              <g class="sc sc3"><circle cx="100" cy="64" r="44" fill="#f6e7c9"/><path d="M58 78c10 14 22 8 30 16s22 2 30-6 20 4 26-10" fill="none" stroke="#e9d3a3" stroke-width="6" stroke-linecap="round"/></g>
-              <g class="sc sc2"><circle cx="100" cy="112" r="47" fill="#f2a4ae"/><path d="M54 126c10 14 24 8 32 16s24 2 32-6 22 4 28-10" fill="none" stroke="#d9707b" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".5"><circle cx="84" cy="98" r="4"/><circle cx="116" cy="92" r="3"/></g></g>
-              <g class="sc sc1"><circle cx="100" cy="160" r="50" fill="#7a4a2e"/><path d="M52 176c10 14 24 8 32 16s24 2 32-6 22 4 32-10" fill="none" stroke="#5b3420" stroke-width="6" stroke-linecap="round"/></g>
+              <g class="sc sc3"><circle cx="100" cy="78" r="44" fill="url(#s3)"/><path d="M58 92c10 14 22 8 30 16s22 2 30-6 20 4 26-10" fill="none" stroke="#e3c890" stroke-width="6" stroke-linecap="round"/><g fill="#7a4a2e"><circle cx="86" cy="66" r="2.4"/><circle cx="110" cy="60" r="2"/><circle cx="98" cy="84" r="2.2"/><circle cx="118" cy="78" r="1.8"/></g></g>
+              <g class="sc sc2"><circle cx="100" cy="126" r="47" fill="url(#s2)"/><path d="M54 140c10 14 24 8 32 16s24 2 32-6 22 4 28-10" fill="none" stroke="#d9707b" stroke-width="6" stroke-linecap="round"/><g fill="#fff" opacity=".55"><circle cx="84" cy="112" r="4"/><circle cx="116" cy="106" r="3"/></g></g>
+              <g class="sc sc1"><circle cx="100" cy="174" r="50" fill="url(#s1)"/><path d="M52 190c10 14 24 8 32 16s24 2 32-6 22 4 32-10" fill="none" stroke="#5b3420" stroke-width="6" stroke-linecap="round"/><path d="M128 196c2 10 1 18-3 24" fill="none" stroke="#6d3f24" stroke-width="7" stroke-linecap="round"/></g>
             </g>
-            <g class="cone-ui__cone"><path d="M52 190 L148 190 L100 296 Z" fill="#e8a64f"/><path d="M52 190 L148 190 L100 296 Z" fill="url(#waffle)"/><rect x="46" y="182" width="108" height="16" rx="8" fill="#d48d3c"/></g>
-            <defs><pattern id="waffle" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H16M0 0V16" stroke="#c4782c" stroke-width="2.4"/></pattern></defs>
+            <g class="cone-ui__cone"><path d="M50 204 L150 204 L100 316 Z" fill="#e8a64f"/><path d="M50 204 L150 204 L100 316 Z" fill="url(#waffle)"/><rect x="44" y="196" width="112" height="16" rx="8" fill="#d48d3c"/></g>
           </svg>
+          <span class="cone-ui__label" data-cone-read>Small cone, 2 scoops</span>
         </div>
         <div class="cone-ui__picks">
-          <div class="cone-ui__row" role="radiogroup" aria-label="Cone"><span>Cone</span>
-            <button type="button" role="radio" aria-checked="true" data-cone-size="small">Small cone</button>
-            <button type="button" role="radio" aria-checked="false" data-cone-size="big">Big cone</button></div>
-          <div class="cone-ui__row" role="radiogroup" aria-label="Scoops"><span>Scoops</span>
+          <p class="cone-ui__step">1 · Your cone</p>
+          <div class="cone-ui__sizes" role="radiogroup" aria-label="Cone">
+            <button type="button" role="radio" aria-checked="true" data-cone-size="small"><svg viewBox="0 0 40 56" aria-hidden="true"><circle cx="20" cy="16" r="10" fill="#f8c2ca"/><path d="M11 22h18L20 50z" fill="#e8a64f"/></svg><span><b>Small cone</b><em>A classic for one</em></span></button>
+            <button type="button" role="radio" aria-checked="false" data-cone-size="big"><svg viewBox="0 0 40 56" aria-hidden="true"><circle cx="20" cy="14" r="12" fill="#f8c2ca"/><path d="M8 21h24L20 54z" fill="#e8a64f"/></svg><span><b>Big cone</b><em>For a bigger day</em></span></button>
+          </div>
+          <p class="cone-ui__step">2 · Your scoops</p>
+          <div class="cone-ui__seg" role="radiogroup" aria-label="Scoops">
             <button type="button" role="radio" aria-checked="false" data-scoops="1">1 scoop</button>
             <button type="button" role="radio" aria-checked="true" data-scoops="2">2 scoops</button>
-            <button type="button" role="radio" aria-checked="false" data-scoops="3">3 scoops</button></div>
-          <p class="cone-ui__read" aria-live="polite"><b data-cone-read>Small cone, 2 scoops</b> · Flavors change with the season, so ask at the counter.</p>
+            <button type="button" role="radio" aria-checked="false" data-scoops="3">3 scoops</button>
+          </div>
+          <p class="cone-ui__note">Flavors change with the season, so ask at the counter what’s in the case today.</p>
+          <a class="pill pill--ink" href="menu.html#ice-cream">See ice cream on the menu</a>
         </div>
       </div>
-      <a class="pill pill--ink reveal" href="menu.html#ice-cream">See ice cream on the menu</a>
     </div>
   </div>
+  <div class="tape tape--flat ice__tape" aria-hidden="true"><div class="tape__track" data-marquee>Hand-dipped · Small cone · Big cone · One, two or three scoops ✦ Hand-dipped · Small cone · Big cone · One, two or three scoops ✦ </div></div>
 </section>
 
 <!-- ============ Open bar ============ -->
@@ -156,9 +170,9 @@
       <h2 id="bar-h" class="h1x split"><span class="line">Pull up</span><span class="line">a stool.</span></h2>
       <p class="lede reveal">Cold beer and good wine, poured at the corner after a long drive or a long hike. Ask the counter what’s pouring today.</p>
       <div class="bar__cards">
-        <article class="barcard reveal"><svg class="barcard__ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-beer"/></svg><h3>Beer</h3><p>Ice-cold bottles and cans, local picks when we can get them.</p></article>
-        <article class="barcard reveal"><svg class="barcard__ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wine"/></svg><h3>Wine</h3><p>Red, white and rosé, by the glass or the bottle.</p></article>
-        <article class="barcard reveal"><svg class="barcard__ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-soda"/></svg><h3>Zero-proof</h3><p>Sodas, sweet tea and fresh-squeezed OJ for the driver.</p></article>
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--honey"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-beer"/></svg></span><h3>Beer</h3><p>Ice-cold bottles and cans, with local picks when we can get them.</p></article>
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--rose"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wine"/></svg></span><h3>Wine</h3><p>Red, white and rosé, by the glass or the bottle.</p></article>
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--sage"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-soda"/></svg></span><h3>Soft drinks</h3><p>Sodas, sweet tea and fresh-squeezed OJ for the driver.</p></article>
       </div>
       <p class="bar__note reveal">21 and over with a valid ID. Please drink responsibly and never drink and drive.</p>
       <a class="pill reveal" href="menu.html#bar">See the bar on the menu</a>

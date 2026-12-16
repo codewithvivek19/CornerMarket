@@ -75,7 +75,7 @@
           <a class="pill pill--ink" href="${C.tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
           <a class="pill" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Get directions</a>
         </div>
-        <a class="store__open" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+        <a class="store__open" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">See photos &amp; reviews on Google Maps ↗</a>
       </div>`;
   });
 

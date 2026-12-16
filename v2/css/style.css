@@ -1256,3 +1256,125 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
   .msweets__grid{grid-template-columns:1fr}
 }
 .hero__stage{height:clamp(440px, calc(100svh - 320px), 740px)} @media (max-width:809px){.hero__stage{height:min(128vw,560px)}}
+
+/* =====================================================================
+   Card redesigns (site language: paper tickets, stamps, Anton, dashed tears)
+   ===================================================================== */
+/* ---- fuel tickets ---- */
+.pumps__grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:8px}
+.fticket{position:relative; background:var(--paper); color:var(--ink); border-radius:22px; padding:28px 24px 0; display:flex; flex-direction:column; box-shadow:0 30px 60px -40px rgba(0,0,0,.6); transition:transform .5s var(--ease)}
+.fticket::before,.fticket::after{content:""; position:absolute; bottom:52px; width:24px; height:24px; margin-bottom:-12px; border-radius:999px; background:var(--ink)}
+.fticket::before{left:-12px} .fticket::after{right:-12px}
+.fticket:hover{transform:translateY(-6px)}
+.fticket__stamp{width:92px; height:92px; border-radius:999px; display:grid; place-content:center; text-align:center; rotate:-6deg; outline:2px dashed rgba(19,61,43,.35); outline-offset:-9px; transition:rotate .6s var(--ease)}
+.fticket:hover .fticket__stamp{rotate:4deg}
+.fticket__stamp b{font-family:var(--display); font-weight:400; font-size:44px; line-height:.9}
+.fticket__stamp small{font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; opacity:.75}
+.fticket__stamp svg{width:50px; height:50px}
+.fticket__stamp--sky{background:var(--sky)} .fticket__stamp--sage{background:var(--sage)} .fticket__stamp--honey{background:var(--honey)}
+.fticket__stamp--ink{background:var(--ink); color:var(--honey); outline-color:rgba(239,194,106,.45)}
+.fticket h3{font-family:var(--display); font-weight:400; font-size:32px; line-height:1; text-transform:uppercase; margin-top:22px}
+.fticket p{color:var(--muted); font-size:16px; line-height:1.5; margin-top:8px; flex:1}
+.fticket__foot{display:flex; align-items:center; gap:8px; margin-top:22px; padding:16px 0 18px; border-top:2px dashed rgba(19,61,43,.2); font-weight:600; font-size:14.5px}
+.fticket__foot svg{width:18px; height:18px}
+.fticket--propane{background:var(--honey)}
+.fticket--propane p{color:var(--ink-2)}
+.fticket--propane .fticket__foot{border-top-color:rgba(19,61,43,.3)}
+
+/* ---- open bar coasters (home) ---- */
+.bar__cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding-top:28px}
+.coaster{position:relative; background:var(--paper); color:var(--ink); border-radius:20px; padding:42px 20px 22px; box-shadow:0 24px 50px -30px rgba(0,0,0,.6); transition:transform .5s var(--ease)}
+.coaster:nth-child(2){rotate:1.2deg} .coaster:nth-child(3){rotate:-1deg}
+.coaster:hover{transform:translateY(-6px) rotate(-1deg)}
+.coaster__stamp{position:absolute; left:20px; top:-28px; width:58px; height:58px; border-radius:999px; display:grid; place-items:center; color:var(--ink); box-shadow:0 0 0 5px var(--ink)}
+.coaster__stamp svg{width:30px; height:30px}
+.coaster__stamp--honey{background:var(--honey)} .coaster__stamp--rose{background:#efb3bc} .coaster__stamp--sage{background:var(--sage)}
+.coaster h3{font-family:var(--display); font-weight:400; font-size:30px; line-height:1; text-transform:uppercase}
+.coaster p{color:var(--ink-2); font-size:15px; line-height:1.5; margin-top:8px}
+
+/* ---- open bar on the menu page: same coasters ---- */
+.mbar__card{background:var(--paper); color:var(--ink); border:0; border-radius:20px; padding:24px 22px; position:relative}
+.mbar__card svg{width:52px; height:52px; padding:10px; border-radius:999px; background:var(--honey); color:var(--ink)}
+.mbar__card:nth-child(2) svg{background:#efb3bc} .mbar__card:nth-child(3) svg{background:var(--sage)}
+.mbar__card h4{color:var(--ink)}
+.mbar__card p{color:var(--muted)}
+.mbar__card ul{gap:0; margin-top:14px; border-top:2px dashed rgba(19,61,43,.18)}
+.mbar__card li{background:none; border-radius:0; padding:10px 0; border-bottom:1px dashed rgba(19,61,43,.16); display:flex; align-items:center; gap:10px; font-weight:500}
+.mbar__card li::before{content:""; width:8px; height:8px; border-radius:999px; background:var(--ink); flex:none}
+
+/* ---- merchandise aisles: aligned lists, not chip clouds ---- */
+.aisle{display:grid; grid-template-columns:auto 1fr; column-gap:14px; align-content:start; padding:28px}
+.aisle > .medal{grid-row:1; grid-column:1; width:52px; height:52px; align-self:center}
+.aisle > h3{grid-row:1; grid-column:2; margin:0; align-self:center; font-size:30px}
+.aisle > p,.aisle > ul,.aisle > .aisle__feature,.aisle > .aisle__art{grid-column:1 / -1}
+.aisle > p{margin-top:12px}
+.aisle--drinks{display:grid}
+.aisle--drinks > h3{grid-column:1 / -1; grid-row:auto; margin-top:16px}
+.alist{list-style:none; padding:0; margin:18px 0 0; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; border-top:2px dashed rgba(19,61,43,.16)}
+.aisle .alist li{background:none; border-radius:0; padding:11px 0; border-bottom:1px dashed rgba(19,61,43,.14); font-size:15px; display:flex; align-items:center; gap:10px; min-width:0}
+.aisle .alist li::before{content:""; width:7px; height:7px; border-radius:999px; background:var(--sage); box-shadow:0 0 0 2px var(--ink); flex:none}
+.aisle__feature span{background:var(--paper); box-shadow:inset 0 0 0 1.5px rgba(19,61,43,.14)}
+
+/* ---- ice cream counter (landing) ---- */
+.ice{position:relative; overflow:hidden; background:linear-gradient(180deg,#f7ece1 0%,#f6dcd3 100%); padding:110px 0 0}
+.ice__blob{position:absolute; border-radius:999px; filter:blur(.5px); opacity:.55; animation:floaty 9s ease-in-out infinite}
+.ice__blob--a{width:220px; height:220px; left:-60px; top:120px; background:radial-gradient(circle at 35% 30%,#fff6e2,#ecd7a8)}
+.ice__blob--b{width:160px; height:160px; right:6%; top:60px; background:radial-gradient(circle at 35% 30%,#f8c2ca,#e58a99); animation-delay:-3s}
+.ice__blob--c{width:120px; height:120px; right:-30px; bottom:180px; background:radial-gradient(circle at 35% 30%,#a26a45,#6d3f24); opacity:.35; animation-delay:-6s}
+.ice__head{position:relative; text-align:center; margin-bottom:48px}
+.ice__head .tag{margin:0 auto 18px}
+.ice__head .lede{max-width:560px; margin:16px auto 0}
+.ice__grid{position:relative; display:grid; grid-template-columns:.85fr 1.15fr; gap:28px; align-items:stretch}
+.ice__photo{position:relative; margin:0; border-radius:28px; overflow:hidden; min-height:560px; box-shadow:0 40px 80px -50px rgba(120,60,30,.55)}
+.ice__photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; animation:breathe 12s ease-in-out infinite}
+.ice__sticker{position:absolute; left:20px; top:20px; rotate:-6deg}
+.ice__seal{position:absolute; right:22px; bottom:22px; width:104px; height:104px; border-radius:999px; background:var(--honey); display:grid; place-content:center; text-align:center; rotate:10deg; box-shadow:0 18px 36px -16px rgba(0,0,0,.45); animation:wobble 5s ease-in-out infinite}
+.ice__seal b{font-family:var(--display); font-weight:400; font-size:38px; line-height:.9}
+.ice__seal small{font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.06em}
+.ice .cone-ui{display:grid; grid-template-columns:.95fr 1.05fr; gap:28px; align-items:stretch; background:var(--paper); border-radius:28px; padding:28px; margin:0; box-shadow:0 40px 80px -50px rgba(120,60,30,.5)}
+.ice .cone-ui__stage{position:relative; height:auto; min-height:420px; border-radius:22px; background:radial-gradient(80% 70% at 50% 45%,#fdf3ea,#f6d7cc); display:grid; place-items:end center; padding-bottom:58px; overflow:hidden}
+.cone-ui__glow{position:absolute; left:50%; bottom:40px; width:70%; height:30px; translate:-50% 0; border-radius:50%; background:radial-gradient(closest-side,rgba(120,60,30,.25),transparent)}
+.ice .cone-ui__svg{width:170px}
+.cone-ui__label{position:absolute; left:50%; bottom:16px; translate:-50% 0; white-space:nowrap; background:var(--ink); color:var(--paper); font-weight:600; font-size:14px; padding:8px 14px; border-radius:999px}
+.cone-ui__picks{display:flex; flex-direction:column; justify-content:center}
+.cone-ui__step{font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px}
+.cone-ui__step:not(:first-child){margin-top:22px}
+.cone-ui__sizes{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.cone-ui__sizes button{display:flex; align-items:center; gap:12px; text-align:left; padding:14px; border-radius:18px; background:var(--cream); box-shadow:inset 0 0 0 2px transparent; transition:box-shadow .3s, background .3s, transform .4s var(--ease)}
+.cone-ui__sizes button:hover{transform:translateY(-2px); background:#f1e4cf}
+.cone-ui__sizes button[aria-checked="true"]{background:#eef2df; box-shadow:inset 0 0 0 2px var(--ink)}
+.cone-ui__sizes svg{width:34px; height:48px; flex:none}
+.cone-ui__sizes span{display:grid; gap:2px}
+.cone-ui__sizes b{font-family:var(--display); font-weight:400; font-size:22px; text-transform:uppercase; line-height:1}
+.cone-ui__sizes em{font-style:normal; font-size:13px; color:var(--muted)}
+.cone-ui__seg{display:grid; grid-template-columns:repeat(3,1fr); gap:4px; padding:5px; border-radius:999px; background:var(--cream)}
+.cone-ui__seg button{height:44px; border-radius:999px; font-weight:600; transition:background .3s, color .3s}
+.cone-ui__seg button:hover{background:rgba(19,61,43,.08)}
+.cone-ui__seg button[aria-checked="true"]{background:var(--ink); color:var(--paper)}
+.cone-ui__note{margin:20px 0 18px; color:var(--muted); font-size:15px; line-height:1.55}
+.cone-ui__picks .pill{align-self:flex-start}
+.ice__tape{margin-top:90px}
+@media (max-width:1199px){
+  .pumps__grid{grid-template-columns:1fr 1fr}
+  .ice__grid{grid-template-columns:1fr}
+  .ice__photo{min-height:0; aspect-ratio:16/10}
+}
+@media (max-width:809px){
+  .pumps__grid{grid-template-columns:1fr; gap:18px}
+  .bar__cards{grid-template-columns:1fr; gap:36px}
+  .coaster:nth-child(n){rotate:0deg}
+  .alist{grid-template-columns:1fr}
+  .aisle{padding:22px}
+  .ice{padding-top:64px}
+  .ice__head{margin-bottom:28px}
+  .ice .cone-ui{grid-template-columns:1fr; padding:16px; gap:18px}
+  .ice .cone-ui__stage{min-height:300px}
+  .ice .cone-ui__svg{width:130px}
+  .cone-ui__sizes{grid-template-columns:1fr 1fr}
+  .cone-ui__sizes button{padding:12px 10px; gap:8px}
+  .cone-ui__sizes b{font-size:18px}
+  .ice__seal{width:80px; height:80px} .ice__seal b{font-size:30px}
+  .ice__tape{margin-top:56px}
+}
+@media (prefers-reduced-motion:reduce){ .ice__blob,.ice__seal,.ice__photo img{animation:none} }
+.aisle .alist{display:grid; grid-template-columns:1fr 1fr; gap:0 18px; margin-top:18px} @media (max-width:809px){.aisle .alist{grid-template-columns:1fr}}

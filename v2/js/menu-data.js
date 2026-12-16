@@ -145,7 +145,7 @@ window.MENU2 = {
       groups: [
         { n: 'Beer', ico: 'i-beer', d: 'Ice-cold bottles and cans, with local picks when we can get them.', items: ['Domestic bottles', 'Craft & local cans', 'Seasonal picks'] },
         { n: 'Wine', ico: 'i-wine', d: 'By the glass or the bottle.', items: ['Red', 'White', 'Rosé'] },
-        { n: 'Zero-proof', ico: 'i-soda', d: 'For the designated driver.', items: ['Fountain sodas', 'Sweet tea', 'Fresh-squeezed OJ'] },
+        { n: 'Soft drinks', ico: 'i-soda', d: 'For the driver and the kids.', items: ['Fountain sodas', 'Sweet tea', 'Fresh-squeezed OJ'] },
       ],
       note: 'Ask the counter what’s pouring today. 21 and over with a valid ID. Please drink responsibly.' },
   ],
