@@ -1,5 +1,7 @@
 # Codex: Corner Market & Café image pack (final)
 
+> **Faster route:** Claude can now generate these directly with `python3 v2/tools/codex_img.py` (run from the project root). It runs your local Codex in a lean mode (about 11k Codex tokens per image instead of about 19k) and saves webp files straight into `assets/img/v2/`. Example: `python3 v2/tools/codex_img.py --name menu-pie --prompt "a slice of apple pie on a plate"`, or `--jobs list.json` for a batch. Existing files are kept unless `--force` is given.
+
 Paste the block between the two lines into Codex as one task. It produces every food, ice cream, bar and merchandise photo the site uses.
 Codex should save each file to `assets/img/v2/` under the exact name in the tables. A file that matches a name already there replaces it, and each new slot replaces its stand-in automatically. No code changes are needed.
 
