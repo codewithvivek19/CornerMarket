@@ -147,8 +147,9 @@ function swirl(env, pts, wMax, colors, o = {}) {
   const cA = new THREE.Color(colors[0]), cB = new THREE.Color(colors[1]), cC = new THREE.Color(colors[2] || '#f3d2a2'), cc = new THREE.Color();
   for (let i = 0; i <= TS; i++) {
     const u = i / TS, c = curve.getPointAt(u), N = fr.normals[i], Bn = fr.binormals[i];
-    const env1 = Math.pow(Math.sin(Math.PI * u), o.taper ?? .55);
-    const w = wMax * env1 * (.62 + .38 * Math.sin(u * (o.lobes || 13) + .6) ** 2), th = th0 + .05 * env1;
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const env1 = .05 + .95 * Math.pow(sm(0, o.tail ?? .3, u) * sm(1, 1 - (o.tail ?? .3), u), 1.25);  // long thin tails
+    const w = wMax * env1 * (.62 + .38 * Math.sin(u * (o.lobes || 13) + .6) ** 2), th = (th0 + .05 * env1) * (.35 + .65 * env1);
     for (let j = 0; j <= RS; j++) {
       const a = j / RS * Math.PI * 2, k = i * (RS + 1) + j;
       const wav = 1 + .12 * Math.sin(a * 3 + u * 40);
@@ -171,7 +172,7 @@ function swirl(env, pts, wMax, colors, o = {}) {
       `#include <begin_vertex>
        float flow = sin(aU * 26.0 - uTime * ${(3.2 * speed).toFixed(2)}) * .045 + sin(aU * 61.0 - uTime * ${(5.1 * speed).toFixed(2)}) * .018;
        float wob = sin(position.y * 3.1 + uTime * 1.7 + position.x * 2.3) * .02;
-       transformed += normal * (flow * sin(3.14159 * aU) + wob);`);
+       transformed += normal * (flow * sin(3.14159 * aU) + wob) * (0.25 + 0.75 * sin(3.14159 * aU));`);
   };
   return { mesh: new THREE.Mesh(geo, mat), curve, time };
 }
@@ -219,9 +220,9 @@ async function cupStage(stage, cfg) {
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(4.2, .7), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, toneMapped: false }));
   shadow.position.set(-.1, -2.12, -.6); shadow.material.opacity = .7; rig.add(shadow);
 
-  const sw = swirl(env, [[-1.45, -2.05, .8], [-2.1, -1.0, .45], [-1.95, .2, -.2], [-1.15, 1.1, -.8], [.2, 1.45, -.95], [1.45, 1.05, -.7], [2.05, .1, -.1], [1.85, -1.0, .55], [1.2, -1.75, .95]], .38, cfg.swirl, { ts: 380 });
-  const sw2 = swirl(env, [[-1.75, -1.5, .9], [-2.35, -.35, .3], [-1.9, .9, -.4], [-1.1, 1.55, -.7]], .12, cfg.swirl, { th: .035, lobes: 7, speed: 1.3 });
-  const sw3 = swirl(env, [[1.3, 1.5, -.6], [2.25, .75, -.1], [2.35, -.4, .4], [1.9, -1.35, .9]], .1, cfg.swirl, { th: .03, lobes: 6, speed: 1.2 });
+  const sw = swirl(env, [[-.75, -2.55, 1.05], [-1.2, -2.25, .95], [-1.6, -1.85, .8], [-2.1, -1.0, .45], [-1.95, .2, -.2], [-1.15, 1.1, -.8], [.2, 1.45, -.95], [1.45, 1.05, -.7], [2.05, .1, -.1], [1.85, -1.0, .55], [1.35, -1.7, .9], [.85, -2.2, 1.05], [1.05, -2.55, 1.1]], .38, cfg.swirl, { ts: 460, tail: .26 });
+  const sw2 = swirl(env, [[-1.55, -1.75, .95], [-2.35, -.35, .3], [-1.9, .9, -.4], [-1.1, 1.55, -.7], [-.55, 1.85, -.8]], .12, cfg.swirl, { th: .035, lobes: 7, speed: 1.3, tail: .4 });
+  const sw3 = swirl(env, [[.8, 1.75, -.7], [1.3, 1.5, -.6], [2.25, .75, -.1], [2.35, -.4, .4], [1.9, -1.35, .9], [1.6, -1.85, 1.0]], .1, cfg.swirl, { th: .03, lobes: 6, speed: 1.2, tail: .4 });
   rig.add(sw.mesh, sw2.mesh, sw3.mesh);
 
   // ---- coffee beans: wide spread across the full stage, flying in one by one like
@@ -265,7 +266,7 @@ async function cupStage(stage, cfg) {
       o.scale.setScalar(b.sc * (.4 + .6 * k)); o.updateMatrix(); beans.setMatrixAt(i, o.matrix);
     });
     for (let i = 0; i < NDROP; i++) {
-      const end = i % 2 ? 1 : 0, c = sw.curve.getPointAt(end ? .985 : .015), tg = sw.curve.getTangentAt(end ? .985 : .015).multiplyScalar(end ? 1 : -1);
+      const end = i % 2 ? 1 : 0, c = sw.curve.getPointAt(end ? .995 : .005), tg = sw.curve.getTangentAt(end ? .995 : .005).multiplyScalar(end ? 1 : -1);
       const life = ((t * .35 + i * .137) % 1), j = Math.floor(i / 2);
       o.position.copy(c).addScaledVector(tg, .12 + life * (.5 + j * .05)); o.position.y -= life * life * .5;
       o.rotation.set(0, 0, 0); o.scale.setScalar((.045 - j * .003) * (1 - life * .6)); o.updateMatrix(); drops.setMatrixAt(i, o.matrix);
@@ -274,7 +275,7 @@ async function cupStage(stage, cfg) {
     if (beans.instanceColor) beans.instanceColor.needsUpdate = false;
   };
 
-  const tOpts = { width: .36, slope: .225, y0: .55, zAmp: 1.05, phase: -.35 };
+  const tOpts = { width: .36, slope: .2, y0: -.25, zAmp: 1.05, phase: -.35 };  // crosses the cups, below the headline
   const tape = ribbon(tex, aspect, tOpts); world.add(tape);
   const tapeShadow = ribbon(tex, aspect, tOpts, true); tapeShadow.position.set(.05, -.13, -.18); tapeShadow.renderOrder = 0; world.add(tapeShadow);
 
@@ -285,7 +286,7 @@ async function cupStage(stage, cfg) {
     renderer.setSize(w, h, false); camera.aspect = aspectNow; camera.updateProjectionMatrix();
     const narrow = aspectNow < 1.15;
     const k = narrow ? Math.min(.92, (5 * aspectNow) / 4.6) : 1;
-    rig.scale.setScalar(k); rig.position.y = narrow ? -.46 : 0;
+    rig.scale.setScalar(narrow ? k : .9); rig.position.y = narrow ? -.55 : -.62;
     tape.scale.setScalar(narrow ? .8 : 1); tape.position.y = narrow ? -.5 : 0;
     tapeShadow.scale.copy(tape.scale); tapeShadow.position.y = tape.position.y - .13;
     placeHomes(2.5 * aspectNow);

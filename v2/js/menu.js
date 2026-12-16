@@ -7,7 +7,8 @@
   const IMG = '../assets/img/';
   const money = p => /^[\d.]+$/.test(p) ? `$${p}` : p;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const SHORT = { breakfast: 'Breakfast', lunch: 'Lunch', kitchen: 'Kitchen', drinks: 'Drinks' };
+  const SHORT = { breakfast: 'Breakfast', lunch: 'Lunch', kitchen: 'Kitchen', drinks: 'Drinks', icecream: 'Ice cream', bar: 'Bar' };
+  const PARTS = M.parts.filter(p => !p.hidden);
   // your generated image if present (assets/img/v2/<name>.webp), otherwise today's cutout
   const art = (name, fb, alt = '') => `<img src="${IMG}v2/${name}.webp" data-fb="${IMG}${fb}" onload="if(this.src.indexOf('/v2/')>-1)this.classList.add('is-photo')" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -25,6 +26,8 @@
       case 'feature-cards': return creations(s);
       case 'hero-item': return heroItem(s);
       case 'sweets': return sweets(s);
+      case 'icecream': return icecream(s);
+      case 'bar': return bar(s);
     }
     if (s.feature) {
       const it = s.items[0];
@@ -105,9 +108,30 @@
     </article>`;
   }
 
+  function icecream(s) {
+    return `<article class="mice reveal" id="${s.id}">
+      <div class="mice__art mblock__art">${art(s.img, s.fb, 'A hand-dipped ice cream cone')}</div>
+      <div class="mice__body">
+        <h3 class="h2">Build a cone.</h3>
+        <p class="mblock__note">${esc(s.note)}</p>
+        <div class="mice__group"><span class="mice__k">1 · Pick a cone</span><div class="mice__cones">${s.cones.map((c, i) => `<div class="ticket ${i ? 'ticket--honey' : 'ticket--sky'} mice__cone"><svg viewBox="0 0 40 56" aria-hidden="true" style="--k:${i ? 1.2 : .9}"><circle cx="20" cy="15" r="11" fill="#f2a4ae"/><path d="M9 21h22L20 52z" fill="#e8a64f"/></svg><span><b>${esc(c.n)}</b><em>${esc(c.d)}</em></span></div>`).join('')}</div></div>
+        <div class="mice__group"><span class="mice__k">2 · Pick your scoops</span><div class="mice__scoops">${s.scoops.map((n, i) => `<span class="mice__scoop"><i style="--n:${i + 1}"></i>${esc(n)}</span>`).join('')}</div></div>
+        <p class="mice__hint">Prices at the counter.</p>
+      </div>
+    </article>`;
+  }
+
+  function bar(s) {
+    return `<article class="mbar reveal" id="${s.id}">
+      <div class="mbar__head"><h3 class="h2">What’s pouring.</h3><p class="mblock__note">${esc(s.note)}</p></div>
+      <div class="mbar__grid">${s.groups.map(g => `<div class="mbar__card"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#${g.ico}"/></svg><h4>${esc(g.n)}</h4><p>${esc(g.d)}</p><ul>${g.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}
+        <figure class="mbar__art">${art(s.img, s.fb, 'Illustration of a pint, a wine bottle and a glass of red wine')}</figure></div>
+    </article>`;
+  }
+
   /* ---------- render ---------- */
   const root = $('#menu-root');
-  root.innerHTML = M.parts.map(part => {
+  root.innerHTML = PARTS.map(part => {
     const secs = M.sections.filter(s => s.part === part.id);
     let k = 0;
     return `<section class="mpart mpart--${part.id}" id="${part.id}" aria-labelledby="${part.id}-h">
@@ -123,7 +147,7 @@
 
   /* ---------- tabs: part bar + section chips for the part you're in ---------- */
   const tabs = $('[data-tabs]'), ink = $('.mtabs__ink'), subs = $('[data-subs]');
-  tabs.insertAdjacentHTML('beforeend', M.parts.map(p => `<a href="#${p.id}" data-tab="${p.id}"><span class="mtabs__full">${esc(p.label)}</span><span class="mtabs__short">${SHORT[p.id] || esc(p.label)}</span></a>`).join(''));
+  tabs.insertAdjacentHTML('beforeend', PARTS.map(p => `<a href="#${p.id}" data-tab="${p.id}"><span class="mtabs__full">${esc(p.label)}</span><span class="mtabs__short">${SHORT[p.id] || esc(p.label)}</span></a>`).join(''));
   const links = $$('a[data-tab]', tabs);
   let curPart = '';
   const fillSubs = id => {

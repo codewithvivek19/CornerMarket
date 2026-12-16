@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="A pint of beer, a wine bottle and a glass of red wine">
+  <defs>
+    <radialGradient id="bg" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#1f5a3f"/><stop offset=".7" stop-color="#133d2b"/><stop offset="1" stop-color="#0c251b"/></radialGradient>
+    <linearGradient id="beer" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f6c65a"/><stop offset="1" stop-color="#d98a16"/></linearGradient>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".25" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+    <linearGradient id="bottle" x1="0" x2="1"><stop offset="0" stop-color="#0d2a1d"/><stop offset=".35" stop-color="#2b5a3f"/><stop offset=".55" stop-color="#173d2a"/><stop offset="1" stop-color="#0a1f15"/></linearGradient>
+    <linearGradient id="wine" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#9c1f35"/><stop offset="1" stop-color="#5e0f1f"/></linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <!-- ridgeline -->
+  <path d="M0 640 L120 560 L210 610 L330 500 L430 580 L520 520 L640 600 L760 530 L800 560 V1000 H0Z" fill="#0f3022" opacity=".8"/>
+  <rect x="0" y="780" width="800" height="220" fill="#0b2419"/>
+  <ellipse cx="400" cy="800" rx="330" ry="26" fill="#000" opacity=".25"/>
+  <!-- wine bottle -->
+  <g>
+    <path d="M396 230 h48 v120 c0 40 52 60 52 130 v300 c0 16-12 24-26 24 h-100 c-14 0-26-8-26-24 v-300 c0-70 52-90 52-130z" fill="url(#bottle)"/>
+    <rect x="392" y="214" width="56" height="26" rx="6" fill="#d3deab"/>
+    <rect x="356" y="560" width="128" height="130" rx="10" fill="#faf3e4"/>
+    <text x="420" y="612" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="30" fill="#133d2b">RED</text>
+    <text x="420" y="648" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-size="16" fill="#52675b">by the bottle</text>
+    <path d="M362 300 c-4 120 -10 300 -8 480" stroke="#fff" stroke-opacity=".18" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- pint of beer -->
+  <g>
+    <path d="M150 430 h190 l-22 370 c-1 12-10 20-22 20 h-102 c-12 0-21-8-22-20z" fill="url(#beer)"/>
+    <path d="M144 430 c4-46 46-62 74-46 c18-30 66-30 82-6 c30-14 54 8 46 52z" fill="#fff8e7"/>
+    <circle cx="190" cy="408" r="22" fill="#fff8e7"/><circle cx="262" cy="398" r="26" fill="#fff8e7"/>
+    <g fill="#fff" opacity=".55"><circle cx="200" cy="560" r="5"/><circle cx="240" cy="620" r="4"/><circle cx="216" cy="690" r="6"/><circle cx="270" cy="520" r="3.5"/><circle cx="252" cy="740" r="4"/></g>
+    <path d="M150 430 h190 l-22 370 c-1 12-10 20-22 20 h-102 c-12 0-21-8-22-20z" fill="url(#glass)" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+  </g>
+  <!-- wine glass -->
+  <g>
+    <path d="M540 470 h150 c0 90-30 150-75 150 s-75-60-75-150z" fill="url(#wine)"/>
+    <path d="M530 380 h170 c4 150-30 250-85 250 s-89-100-85-250z" fill="url(#glass)" stroke="#fff" stroke-opacity=".4" stroke-width="3"/>
+    <rect x="608" y="628" width="14" height="150" fill="#e9eef0" opacity=".7"/>
+    <ellipse cx="615" cy="784" rx="70" ry="14" fill="#e9eef0" opacity=".75"/>
+    <path d="M556 410 c-2 60 6 110 26 150" stroke="#fff" stroke-opacity=".5" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- sparkles -->
+  <g fill="#efc26a"><path d="M140 250 l8 22 22 8 -22 8 -8 22 -8-22 -22-8 22-8z"/><path d="M680 280 l6 16 16 6 -16 6 -6 16 -6-16 -16-6 16-6z"/><path d="M560 200 l4 11 11 4 -11 4 -4 11 -4-11 -11-4 11-4z"/></g>
+</svg>

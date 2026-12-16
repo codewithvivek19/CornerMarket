@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
-V = "10"  # cache-buster for css/js
+V = "11"  # cache-buster for css/js
 
 TEL = "tel:+12765794440"
 PHONE = "+1 276-579-4440"
@@ -90,7 +90,7 @@ def header(file):
     links = "".join(link(h, l) for h, l in NAV)
     return f"""
 <!-- ============ Utility bar (Grayson: hours + phone strip) ============ -->
-<div class="util"><div class="util__in"><span>4013 Troutdale Hwy · Mouth of Wilson, VA</span><span class="util__mid">Café · Merchandise · Fuels · The Inn (soon)</span><span>Call ahead for today’s hours · <a href="{TEL}">{PHONE}</a></span></div></div>
+<div class="util"><div class="util__in"><span>4013 Troutdale Hwy, Mouth of Wilson, VA</span><span class="util__mid">Café 6 am daily · Fuel 24 hours</span><span>Call ahead for today’s hours <a href="{TEL}">{PHONE}</a></span></div></div>
 
 <!-- ============ Header ============ -->
 <header class="nav" id="top">
@@ -131,14 +131,13 @@ def footer():
         <p>A corner stop for a better pause.<br>Café, market and fuel at the foot of the Highlands.</p>
       </div>
       <div class="foot__col"><h3>Explore</h3>{explore}</div>
-      <div class="foot__col"><h3>Visit</h3><a href="{MAPS}" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="{TEL}">{PHONE}</a><span class="foot__muted">Hours being confirmed. Call ahead.</span></div>
+      <div class="foot__col"><h3>Visit</h3><a href="{MAPS}" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="{TEL}">{PHONE}</a><span class="foot__muted">Café: weekdays 6 am – 10 pm, Sunday 6 am – 4 pm<br>Fuel: open 24 hours</span></div>
     </div>
     <div class="foot__word" aria-hidden="true">Corner</div>
-    <div class="foot__stub">
-      <span class="foot__no"><small>Ticket</small>No. 4013</span>
-      <p class="foot__line"><span>It’s <b data-local-time>now</b> on Troutdale Hwy.</span><span class="foot__status" data-local-mood>The coffee’s on.</span></p>
-      <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · Mouth of Wilson, Virginia · Pull over, fill up, eat well.</p>
-      <a class="foot__up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="foot__bottom">
+      <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · 4013 Troutdale Hwy, Mouth of Wilson, Virginia</p>
+      <p class="foot__now">It’s <b data-local-time>now</b> on Troutdale Hwy · <span data-local-mood>The coffee’s on.</span></p>
+      <a class="foot__up" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
   </div>
 </footer>
@@ -168,7 +167,7 @@ def build():
     for file, title, desc, gl, extra, cta in PAGES_CFG:
         body = (PAGES / file).read_text()
         html = (head(title, desc, gl, file) + header(file) + '\n<main id="main">\n' + body
-                + (CTA if cta else "") + "</main>\n" + footer() + "\n" + sprite + "\n" + scripts(gl, extra) + "</body>\n</html>\n")
+                 + "</main>\n" + footer() + "\n" + sprite + "\n" + scripts(gl, extra) + "</body>\n</html>\n")
         (ROOT / file).write_text(html)
         print("built", file)
 

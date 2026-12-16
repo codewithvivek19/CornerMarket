@@ -6,12 +6,14 @@ window.MENU2 = {
   parts: [
     { id: 'breakfast', label: 'Breakfast', title: 'Breakfast & pizzas', note: 'Served from sunup.' },
     { id: 'lunch', label: 'Lunch & dinner', title: 'Lunch & dinner', note: 'Off the flat-top, all afternoon.' },
-    { id: 'kitchen', label: 'Kitchen creations', title: 'Kitchen creations', note: 'The bigger plates.' },
+    { id: 'kitchen', label: 'Kitchen creations', title: 'Kitchen creations', note: 'The bigger plates.', hidden: true },  // hidden for now; set hidden:false to bring it back
+    { id: 'icecream', label: 'Ice cream', title: 'Ice cream', note: 'Hand-dipped, small cone or big cone.' },
+    { id: 'bar', label: 'Open bar', title: 'The open bar', note: 'Cold beer and wine. 21 and over with a valid ID.' },
     { id: 'drinks', label: 'Drinks & sweets', title: 'Drinks & sweets', note: 'Hot, iced and pressed to order.' },
   ],
   sections: [
     /* ---------------- Breakfast & pizzas ---------------- */
-    { part: 'breakfast', id: 'breakfast-plates', title: 'Breakfast plates', tag: 'Sunup', img: 'menu-egg-pancake', fb: 'cut-eggs.webp',
+    { part: 'breakfast', id: 'breakfast-plates', title: 'Breakfast plates', tag: 'Sunup', img: 'menu-breakfast-plates', fb: 'v2/menu-egg-pancake.webp',
       items: [
         { n: 'Two Eggs & Bacon or Sausage', p: '6.00', d: 'Your choice of bacon or sausage, with a biscuit or toast.' },
         { n: 'One Egg & a Pancake', p: '5.50', d: 'Your choice of bacon or sausage, with one pancake.' },
@@ -131,6 +133,21 @@ window.MENU2 = {
         { n: 'Key Lime Pie', p: '3.99', check: 'Printed as “Keplene Pie”. Confirm with the owner.' },
         { n: 'Chocolate Pie', p: '3.99' }, { n: 'Lemon Pie', p: '3.99' }, { n: 'Coconut Cake', p: '3.99' }, { n: 'Chocolate Cake', p: '3.99' }, { n: 'Raspberry Cake', p: '3.99' },
       ] },
+
+    /* ---------------- Ice cream (no prices) ---------------- */
+    { part: 'icecream', id: 'ice-cream', title: 'Ice cream', kind: 'icecream', img: 'menu-icecream', fb: 'social-cone.jpg',
+      cones: [ { n: 'Small cone', d: 'A classic cake or sugar cone.' }, { n: 'Big cone', d: 'A bigger cone for a bigger day.' } ],
+      scoops: ['1 scoop', '2 scoops', '3 scoops'],
+      note: 'Flavors change with the season. Ask what’s in the case today.' },
+
+    /* ---------------- Open bar (separate from the drinks menu, no prices) ---------------- */
+    { part: 'bar', id: 'bar', title: 'The open bar', kind: 'bar', img: 'menu-bar', fb: 'v2/bar-scene.svg',
+      groups: [
+        { n: 'Beer', ico: 'i-beer', d: 'Ice-cold bottles and cans, with local picks when we can get them.', items: ['Domestic bottles', 'Craft & local cans', 'Seasonal picks'] },
+        { n: 'Wine', ico: 'i-wine', d: 'By the glass or the bottle.', items: ['Red', 'White', 'Rosé'] },
+        { n: 'Zero-proof', ico: 'i-soda', d: 'For the designated driver.', items: ['Fountain sodas', 'Sweet tea', 'Fresh-squeezed OJ'] },
+      ],
+      note: 'Ask the counter what’s pouring today. 21 and over with a valid ID. Please drink responsibly.' },
   ],
-  advisory: 'Consumption of undercooked meat, poultry, eggs or seafood may increase the risk of foodborne illness. Please tell us about any dietary restrictions. * These items may be served undercooked.',
+  advisory: 'Disclosure/Consumer Advisory: Consumption of undercooked meat, poultry, eggs, or seafood may increase the risk of foodborne illness. Inform your server of any dietary restrictions. • These items may be served undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illnesses.',
 };

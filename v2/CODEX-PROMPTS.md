@@ -1,66 +1,67 @@
-# Codex: Corner × Stillgrove image pack (one prompt, ready to paste)
+# Codex: Corner Market & Café image pack (final)
 
-Paste everything between the two lines into Codex, attaching `assets/img/logo-ref.png` as the logo reference.
-Codex should save the files to `assets/img/v2/`. The site picks them up automatically. Until they exist, the menu cards fall back to the current cutouts.
-
-The hero, the closing call-to-action and the burger section are rendered live in WebGL from images the site already has (`hero-cup-coffee.webp`, `hero-cup-oj.webp`), so they need nothing new.
+Paste the block between the two lines into Codex as one task. It produces every food, ice cream, bar and merchandise photo the site uses.
+Codex should save each file to `assets/img/v2/` under the exact name in the tables. A file that matches a name already there replaces it, and each new slot replaces its stand-in automatically. No code changes are needed.
 
 ---
 
-You are producing a matched photo set for the website of **Corner Market & Café**, a country café, market and fuel stop at 4013 Troutdale Hwy, Mouth of Wilson, Virginia, at the foot of the Blue Ridge. Generate every file below in one consistent style and save each one under the exact filename and size given, in `assets/img/v2/`.
+You are producing the complete photo set for **Corner Market & Café**, a country café, market, ice cream counter, bar and fuel stop in Mouth of Wilson, Virginia, at the foot of the Blue Ridge. Generate every file below in one consistent style. Save each one under its exact filename and size in `assets/img/v2/`, as `.webp` at quality 90.
 
-**House style (applies to every image)**
-- Studio food photography on a seamless warm peach backdrop, hex `#F2DCC6`. Soft, even key light from the upper left and a gentle shadow to the lower right. No vignette, no gradient to grey.
-- Camera at a three-quarter angle, about 30° above the subject, at 85 mm. Shallow depth of field, and the subject is entirely in focus.
-- The subject is centred and fills about 70% of the frame, with clear peach space on all four sides. Nothing touches or is cropped by the frame edge.
-- The props are deep forest green (`#133D2B`), cream paper (`#FAF7F0`) and kraft. A few roasted coffee beans may sit near the base of each dish, never more than five.
-- Where packaging appears, use the Corner logo from `logo-ref.png` exactly as drawn: mountain peaks over "CORNER", with the steaming cup inside the "O", and "MARKET & CAFÉ" underneath. Print it in cream on forest green. Never redraw, restyle or misspell it, and never invent other text.
-- The food looks like generous, honest diner cooking: real textures, slight imperfection, nothing glossy-plastic.
-- No people, no hands, no utensils in motion, no extra text, no watermarks.
+## Rules for every image (read twice)
+1. **No logos, no branding, no text.** Packaging, paper, cups, sleeves, boats and stickers are plain: plain forest-green paper, plain kraft or plain cream. There are no circles, badges, labels or blank areas where a logo would go. No words or numbers anywhere in the frame.
+2. **Photorealistic food photography.** Real ingredients, honest diner-style portions, natural textures (crisp edges, melted cheese, grill marks, steam where hot). Nothing plastic, waxy or over-saturated. No impossible geometry: count the items you were asked for and show exactly that many.
+3. **Match the menu.** Show only the ingredients listed for each item. Do not add garnishes that aren't listed.
+4. **House look.** Seamless warm peach backdrop `#F2DCC6`. Soft daylight key from the upper left, a gentle shadow falling lower right, and a slight vignette at most. Camera at a three-quarter angle about 30° above the table, 85 mm, with the dish fully sharp. The subject fills about 70% of the frame, centred, with clear backdrop on all four sides and nothing cropped by the edge.
+5. **Props only from this set:** cream enamel plates with a thin forest-green rim (`#133D2B`), plain forest-green paper boats lined with cream deli paper, worn wooden boards, plain clear cups, plain cream ramekins. At most one prop per image beyond the dish.
+6. No people, no hands, no cutlery in motion, no smoke effects, no watermarks.
 
-**Files**
-
-| File | Size | Subject |
-|---|---|---|
-| `menu-egg-pancake.webp` | 1254×1254 | One sunny-side-up egg beside a single thick buttermilk pancake with a pat of butter melting, and two strips of crisp bacon, on a cream enamel plate with a thin forest-green rim |
-| `menu-bacon-cheeseburger.webp` | 1254×1254 | A jumbo bacon cheeseburger: sesame bun, melted American cheese, crisp bacon, lettuce, onion and a smear of mustard, standing on a forest-green paper wrapper printed with the Corner logo |
-| `menu-pizza.webp` | 1254×1254 | A whole 12-inch original-crust pizza with pepperoni, mushrooms and green bell pepper, one slice pulled out with a cheese stretch, on a round wooden board |
-| `menu-steak-hoagie.webp` | 1254×1254 | A steak and cheese hoagie with sautéed peppers, onions and mushrooms, melted provolone, lettuce and tomato, half-wrapped in cream deli paper with a forest-green Corner logo sticker |
-| `menu-wings.webp` | 1254×1254 | A single order of southern-style fried chicken wings, crisp and golden, in a forest-green paper boat printed with the Corner logo, a small cup of ranch alongside |
-| `menu-quesadilla.webp` | 1254×1254 | A grilled chicken and cheese quesadilla cut into four wedges, with onions, peppers and mushrooms visible, and a small ramekin of salsa, on a wooden board |
-| `menu-mozz-sticks.webp` | 1254×1254 | Five golden mozzarella sticks in a forest-green paper boat with the Corner logo, one pulled apart in a long cheese stretch, a ramekin of marinara beside them |
-| `menu-biscuits-gravy.webp` | 1254×1254 | Two split buttermilk biscuits smothered in peppered country sausage gravy, on a cream enamel plate with a thin forest-green rim |
-| `menu-fresh-oj.webp` | 1254×1254 | Freshly squeezed orange juice in a clear plastic cup with ice, a domed lid and a mustard-yellow straw, a forest-green cup sleeve with the Corner logo, an orange slice on the rim, and two halved oranges at the base |
-| `og-v2.jpg` | 1200×630 | A link-preview image. On a cream `#FAF7F0` background, the Corner logo coffee cup and fresh orange juice cup stand side by side in the centre, with a glossy coffee splash arcing around them and a pale sage `#D3DEAB` tape ribbon crossing behind. Leave the left and right thirds calm. No text other than the logo on the cups. |
-
-Before saving, check each file: the backdrop is exactly warm peach, the subject is not cropped, the logo matches `logo-ref.png`, and there is no stray text.
-
----
-
-## Batch 2: menu page (same house style, paste with the house-style block above)
-
-The first nine files are already in. These 16 complete `menu.html`. Each one is 1254×1254 `.webp` on the same warm peach `#F2DCC6` backdrop, saved to `assets/img/v2/`.
-
+## A. Menu food (1254 × 1254)
 | File | Subject |
 |---|---|
-| `menu-double-deal.webp` | Two eggs, two sausage links, two split biscuits under country gravy, on a cream enamel plate with a forest-green rim |
-| `menu-omelet.webp` | A folded western omelet with peppers, onions, mushrooms, tomato and ham, a buttered biscuit beside it, on a cream enamel plate |
-| `menu-pancakes.webp` | Breakfast sides: a small bowl of grits, two hashbrown patties, home fries and two strips of bacon on a cream enamel plate |
-| `menu-sandwich.webp` | A BLT on toasted Texas toast, cut on the diagonal, in cream deli paper with a forest-green Corner logo sticker |
-| `menu-entree.webp` | A country entrée plate: chicken-fried steak with gravy, mac & cheese, green beans and a square of cornbread |
-| `menu-sides.webp` | A tight cluster of small side portions: crinkle-cut fries, onion rings, cole slaw and mac & cheese, in forest-green paper boats with the Corner logo |
-| `menu-breads.webp` | A small woven basket with a dinner roll, a square of cornbread, five hushpuppies and a slice of Texas toast |
-| `menu-salad.webp` | A chef salad: lettuce, cucumber, diced tomato, shredded cheese and sliced grilled chicken, in a forest-green bowl |
-| `menu-shrimp-taco.webp` | Two shrimp tacos in warm flour tortillas with crunchy slaw, creamy sauce and lime wedges, on a wooden board |
-| `menu-philly-taco.webp` | A Philly taco: a cheesesteak filling with melted provolone folded inside a jumbo slice of pizza like a taco, held upright on cream deli paper |
-| `menu-fish-taco.webp` | Two battered fish tacos in corn tortillas with fresh vegetables, sauce and lime, on a wooden board |
-| `menu-garbage-burger.webp` | The Garbage Burger: a tall beef burger with melted cheddar, a heap of pulled pork BBQ, cole slaw and mayo, with a forest-green paper boat of fries behind it |
-| `menu-nachos.webp` | Nachos Grande: tortilla chips under melted cheese, onions, tomatoes, jalapeños and sour cream, with a small cup of pulled pork BBQ, on a dark slate board |
-| `menu-party-wings.webp` | Twenty-four sauced party wings heaped in a large forest-green paper tray with the Corner logo, and three small sauce cups (BBQ, garlic parmesan, red hot buffalo) |
-| `menu-coffee.webp` | The Corner hot coffee cup (forest-green sleeve, logo) beside an iced latte in a clear cup with the same sleeve, a few roasted beans at the base |
-| `menu-pastries.webp` | Three desserts side by side: a ramekin of peach cobbler, a slice of chocolate pie with whipped cream, and a slice of coconut cake, on cream enamel plates |
+| `menu-egg-pancake.webp` | One sunny-side-up egg, one thick buttermilk pancake with a melting pat of butter, two strips of crisp bacon, on a cream enamel plate |
+| `menu-breakfast-plates.webp` | Two fried eggs, two sausage links and a split buttermilk biscuit on a cream enamel plate |
+| `menu-double-deal.webp` | Two eggs, two sausage patties, two split biscuits under peppered sausage gravy, on a cream enamel plate |
+| `menu-omelet.webp` | A folded western omelet showing peppers, onions, mushrooms, tomato and diced ham, a buttered biscuit beside it |
+| `menu-biscuits-gravy.webp` | Two split buttermilk biscuits smothered in peppered country sausage gravy, on a cream enamel plate |
+| `menu-pancakes.webp` | Breakfast sides: a small bowl of grits with butter, two hashbrown patties, home fries and two strips of bacon |
+| `menu-mozz-sticks.webp` | Five golden mozzarella sticks in a plain forest-green paper boat, one pulled apart with a cheese stretch, a ramekin of marinara |
+| `menu-bacon-cheeseburger.webp` | A jumbo bacon cheeseburger: sesame bun, beef patty, melted American cheese, crisp bacon, lettuce, onion, a line of mustard, on plain cream deli paper |
+| `menu-sandwich.webp` | A BLT on toasted Texas toast, cut on the diagonal, on a cream enamel plate |
+| `menu-steak-hoagie.webp` | A steak and cheese hoagie with peppers, onions, mushrooms, lettuce, tomato and mayo, half-wrapped in plain cream deli paper |
+| `menu-entree.webp` | A chicken-fried steak with country gravy, mac and cheese, green beans and a square of cornbread on a cream enamel plate |
+| `menu-sides.webp` | Four side portions in plain forest-green paper boats: crinkle-cut fries, onion rings, cole slaw, mac and cheese |
+| `menu-breads.webp` | A small woven basket lined with plain green cloth: one dinner roll, one square of cornbread, five hushpuppies, one slice of Texas toast |
+| `menu-quesadilla.webp` | A grilled chicken and cheese quesadilla cut into four wedges with onions, peppers and mushrooms visible, a ramekin of salsa, on a wooden board |
+| `menu-salad.webp` | A chef salad: lettuce, cucumber, diced tomato, shredded cheese and sliced grilled chicken in a forest-green bowl |
+| `menu-pizza.webp` | A whole 12-inch original-crust pizza with pepperoni, mushrooms and green bell pepper, one slice pulled out with a cheese stretch, on a round wooden board |
+| `menu-wings.webp` | A single order of golden southern-style fried wings in a plain forest-green paper boat, a ramekin of ranch beside it |
+| `menu-coffee.webp` | A plain cream paper hot-coffee cup with a plain forest-green sleeve beside a clear cup of iced latte with a plain green sleeve, five roasted beans at the base |
+| `menu-fresh-oj.webp` | Fresh-squeezed orange juice in a clear plastic cup with ice and a mustard-yellow straw, a plain forest-green sleeve, an orange slice on the rim, two halved oranges at the base |
+| `menu-pastries.webp` | A ramekin of peach cobbler, a slice of chocolate pie with whipped cream, and a slice of coconut cake, each on a cream enamel plate |
+
+## B. Ice cream: premium, hand-dipped
+| File | Size | Subject |
+|---|---|---|
+| `ice-hero.webp` | 1200 × 1500 | Editorial close-up of a tall waffle cone with three hand-dipped scoops (vanilla bean, strawberry, chocolate), soft rolled edges and a single slow drip, held in a cone stand on a peach backdrop. Shallow depth of field, creamy texture, condensation on the scoops. |
+| `dept-icecream.webp` | 1200 × 825 | A small cake cone with one scoop and a big waffle cone with two scoops standing side by side in a wooden cone stand, peach backdrop, soft daylight. |
+| `menu-icecream.webp` | 1254 × 1254 | A tray of three cones from small to big (one, two and three scoops) in a wooden cone stand, a few waffle-cone crumbs, peach backdrop. |
+
+## C. Open bar (21+): no brand names, no readable labels
+| File | Size | Subject |
+|---|---|---|
+| `bar-hero.webp` | 1200 × 1500 | A plain wooden bar top at golden hour: a pint of amber beer with a creamy head, a glass of red wine, and an unlabelled green wine bottle, warm window light, the Blue Ridge softly out of focus through the window behind. |
+| `dept-bar.webp` | 1200 × 825 | The same bar top, wider: two pints of beer and two glasses of wine (one red, one white) on wooden coasters. |
+| `menu-bar.webp` | 1254 × 1254 | On the peach backdrop: an unlabelled brown beer bottle, a pint of lager with a creamy head, a glass of rosé and a glass of red wine, plus a few ice cubes. |
+
+## D. Merchandise
+| File | Size | Subject |
+|---|---|---|
+| `merch-drinks.webp` | 1200 × 825 | A cooler shelf in a country store: unlabelled six-packs of bottled beer, unlabelled wine bottles (red and white), bottles of water and soda with plain caps, and a bag of ice. Labels are plain colour bands with no text. |
+
+Before saving, check every file against the rules: no logos or empty logo spaces, nothing cropped, item counts correct, ingredients match the table, and no text anywhere.
+
+---
 
 ## After Codex finishes
-1. Check the logo on every packaged item against `logo-ref.png`. Regenerate any image where it is redrawn or misspelled.
-2. Swap `og-image.jpg` for `v2/og-v2.jpg` in the `og:image` tag in `v2/index.html`.
-3. Replace `visit-storefront.jpg`, `story-counter.jpg` and the photos in the "every stop" and "by the numbers" sections with real photos of the store where possible. The current ones are AI illustrations, and the Visit section especially should show the real building.
+- Look at each image at full size and regenerate any with text, a logo shape, the wrong count, or warped food.
+- The hero cups (`assets/img/hero-cup-coffee.webp`, `hero-cup-oj.webp`) keep the real Corner logo. They're not in this pack, so don't regenerate them.

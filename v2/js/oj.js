@@ -139,7 +139,7 @@
       const t = tl.time();
       segs.forEach((s, i) => s.style.setProperty('--p', Math.max(0, Math.min(1, (t - B[i]) / (B[i + 1] - B[i])))));
       const k = t < B[1] ? 0 : t < B[2] ? 1 : t < B[3] ? 2 : 3;
-      if (k !== cur) { cur = k; segs.forEach((s, i) => s.toggleAttribute('aria-current', i === k)); badge.textContent = `Step 0${k + 1}`; cap.textContent = STEPS[k].cap; }
+      if (k !== cur) { cur = k; segs.forEach((s, i) => s.toggleAttribute('aria-current', i === k)); badge.textContent = `Step 0${k + 1}`; cap.textContent = STEPS[k].cap; q('.ojx__pin b').textContent = STEPS[k].pin; }
     };
     tl.eventCallback('onUpdate', sync);
     const pp = q('.ojv__pp'), big = q('.ojv__big');

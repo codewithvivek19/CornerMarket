@@ -61,6 +61,42 @@
       </g>`;
   }
 
+  /* ---------- Google map + store card (Home, Find us) ---------- */
+  $$('[data-gmap]').forEach(m => {
+    const q = encodeURIComponent('Corner Market and Cafe, 4013 Troutdale Hwy, Mouth of Wilson, VA 24363');
+    m.innerHTML = `
+      <iframe class="map__frame" title="Google Map: Corner Market & Café, 4013 Troutdale Hwy, Mouth of Wilson, VA" src="https://www.google.com/maps?q=${q}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="store store--g">
+        <span class="store__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>On Google Maps</span>
+        <h3>Corner Market &amp; Café</h3>
+        <p>4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</p>
+        <ul class="store__hours"><li><span>Café, weekdays</span><b>6 am – 10 pm</b></li><li><span>Café, Sunday</span><b>6 am – 4 pm</b></li><li><span>Fuel pumps</span><b>24 hours</b></li></ul>
+        <div class="store__btns">
+          <a class="pill pill--ink" href="${C.tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
+          <a class="pill" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <a class="store__open" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+      </div>`;
+  });
+
+  /* ---------- ice cream cone builder (no prices) ---------- */
+  $$('[data-cone]').forEach(box => {
+    let size = 'small', n = 2;
+    const read = $('[data-cone-read]', box), svg = $('.cone-ui__svg', box);
+    const draw = () => {
+      box.style.setProperty('--cone', size === 'big' ? 1.14 : .9);
+      ['sc1', 'sc2', 'sc3'].forEach((c, i) => svg.querySelector('.' + c).classList.toggle('on', i < n));
+      read.textContent = `${size === 'big' ? 'Big' : 'Small'} cone, ${n} scoop${n > 1 ? 's' : ''}`;
+      $$('[data-cone-size]', box).forEach(b => b.setAttribute('aria-checked', b.dataset.coneSize === size));
+      $$('[data-scoops]', box).forEach(b => b.setAttribute('aria-checked', +b.dataset.scoops === n));
+    };
+    box.addEventListener('click', e => {
+      const a = e.target.closest('[data-cone-size]'), b = e.target.closest('[data-scoops]');
+      if (a) size = a.dataset.coneSize; if (b) n = +b.dataset.scoops; if (a || b) draw();
+    });
+    draw();
+  });
+
   /* ---------- header + drawer ---------- */
   const nav = $('.nav'), burger = $('.nav__burger'), drawer = $('#drawer');
   const setScrolled = () => nav.classList.toggle('is-scrolled', scrollY > 8);
@@ -78,7 +114,7 @@
     const now = new Date();
     if (tEl) tEl.textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).toLowerCase();
     const h = +now.toLocaleString('en-US', { timeZone: 'America/New_York', hour: 'numeric', hourCycle: 'h23' });
-    if (mEl) mEl.textContent = h < 5 ? 'The ridge is asleep. Call ahead for hours.' : h < 11 ? 'Biscuits and gravy weather.' : h < 15 ? 'Lunch on the flat-top.' : h < 19 ? 'A cone for the road?' : 'Last call for a 12" pizza? Call ahead.';
+    if (mEl) mEl.textContent = h < 6 ? 'The pumps are open 24 hours.' : h < 11 ? 'Biscuits and gravy weather.' : h < 15 ? 'Lunch on the flat-top.' : h < 19 ? 'A cone for the road?' : 'The pumps are open all night.';
   };
   tick(); setInterval(tick, 30000);
 
