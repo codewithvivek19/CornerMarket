@@ -4,7 +4,7 @@
 Usage:
   python3 v2/tools/codex_img.py --name menu-pie --prompt "a slice of apple pie on a plate"
   python3 v2/tools/codex_img.py --jobs images.json        # [{"name": "...", "prompt": "...", "shape": "portrait"}]
-Options: --shape portrait|square|landscape  --out DIR  --force  --effort low|medium  --model MODEL  --dry-run
+Options: --ref IMG (repeatable) --style TEXT --shape portrait|square|landscape  --out DIR  --force  --effort low|medium  --model MODEL  --dry-run
 
 Why it is lean:
   * --ignore-user-config: skips ~/.codex/config.toml (its high reasoning effort and extra MCP servers)
@@ -24,13 +24,14 @@ STYLE = ("Realistic, appetizing food/product photograph for a small Blue Ridge c
 SHAPES = {"portrait": "portrait 2:3", "square": "square 1:1", "landscape": "landscape 3:2"}
 
 
-def build_prompt(jobs):
+def build_prompt(jobs, style, refs):
     lines = [f"- {j['name']}.png ({SHAPES[j.get('shape', 'portrait')]}): {j['prompt']}" for j in jobs]
     return (
         "You are an image generator only. For each item below, call the image generation tool exactly once, "
         "then save the result in the current directory under the given file name. Do not read files, browse, "
         "plan, or explain. If an image cannot be made, skip it.\n\n"
-        f"Style for every image: {STYLE}\n\nImages:\n" + "\n".join(lines) +
+        + ("The attached reference images show the exact subjects to depict; match their structure and quality.\n" if refs else "") +
+        f"Style for every image: {style}\n\nImages:\n" + "\n".join(lines) +
         "\n\nFinal reply: one line per file, either the file name or FAILED <name>. Nothing else."
     )
 
@@ -41,6 +42,8 @@ def main():
     ap.add_argument("--shape", default="portrait", choices=SHAPES)
     ap.add_argument("--out", default=str(ROOT / "assets/img/v2"))
     ap.add_argument("--effort", default="low"); ap.add_argument("--model")
+    ap.add_argument("--style", default=STYLE, help="replace the default food-photo style")
+    ap.add_argument("--ref", action="append", default=[], help="reference image (repeatable)")
     ap.add_argument("--force", action="store_true"); ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -52,12 +55,15 @@ def main():
     if clash and not a.force:
         sys.exit(f"already exist (use --force to replace): {', '.join(clash)}")
 
-    prompt = build_prompt(jobs)
+    prompt = build_prompt(jobs, a.style, a.ref)
     if a.dry_run:
         print(prompt); return
 
     work = Path(tempfile.mkdtemp(prefix="codex-img-"))
-    cmd = [CODEX, "exec", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config",
+    cmd = [CODEX, "exec"]
+    for r in a.ref:
+        cmd += ["-i", str(Path(r).resolve())]
+    cmd += ["--skip-git-repo-check", "--ephemeral", "--ignore-user-config",
            "-s", "workspace-write", "-c", f'model_reasoning_effort="{a.effort}"', "-C", str(work)]
     if a.model:
         cmd += ["-m", a.model]
