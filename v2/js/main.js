@@ -260,7 +260,7 @@
       });
     }
     // gentle scroll parallax inside photos
-    $$('.moment__img img, .numbers__ph img, .words__photo img').forEach(img => gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+    $$('.moment__img img, .numbers__ph img').forEach(img => gsap.fromTo(img, { yPercent: -6, scale: 1.12 }, { yPercent: 6, scale: 1.12, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
   };
   if (document.readyState !== 'loading') start(); else addEventListener('DOMContentLoaded', start);
 })();

@@ -219,16 +219,6 @@ h1,h2,h3,p,figure,blockquote,ol{margin:0; padding:0}
 .qchip{position:absolute; left:50%; bottom:84px; translate:-50% 0; display:inline-flex; align-items:center; gap:8px; background:var(--ink); color:var(--paper); border-radius:999px; padding:10px 18px; font-size:15px}
 .qchip svg{width:18px; height:18px}
 
-/* ---------- 09 words ---------- */
-.words{background:var(--cream); padding:84px 0 96px}
-.words .h1x{margin-bottom:56px}
-.words__grid{display:grid; grid-template-columns:623fr 577fr; gap:16px}
-.words__panel{position:relative; background:var(--sky); border-radius:24px; padding:48px 32px; display:flex; flex-direction:column; justify-content:center; gap:30px; text-align:center}
-.words__heart{position:absolute; left:-14px; top:-24px; width:70px; height:70px}
-.words__panel blockquote{font-family:var(--display); font-size:29px; line-height:1; letter-spacing:-.018em; text-transform:none}
-.words__panel figcaption{color:var(--muted); margin-top:8px}
-.words__photo{border-radius:24px; overflow:hidden; min-height:438px}
-.words__photo img{width:100%; height:100%; object-fit:cover}
 
 /* ---------- 10 faq ---------- */
 .faq{background:var(--cream); padding:0 0 120px}
@@ -358,12 +348,6 @@ h1,h2,h3,p,figure,blockquote,ol{margin:0; padding:0}
   .qs--forest{left:6%; bottom:36px; width:44px; height:44px}
   .qs--oat{right:6%; bottom:36px; width:46px; height:46px}
   .qchip{bottom:40px}
-  .words{padding:56px 0 64px}
-  .words .h1x{margin-bottom:32px}
-  .words__grid{grid-template-columns:1fr}
-  .words__panel{padding:44px 20px 32px}
-  .words__panel blockquote{font-size:24px}
-  .words__photo{min-height:280px}
   .faq{padding-bottom:64px}
   .faq .h1x{margin-bottom:28px}
   .acc__q{font-size:19px; padding:16px 18px}
