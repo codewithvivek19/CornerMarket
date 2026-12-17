@@ -8,13 +8,13 @@
   const mounts = [...document.querySelectorAll('[data-ojv]')];
   if (!mounts.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const IMG = '../assets/img/cut-juicer.webp';
-  // focus points are fractions of the photo (900 × 818): where the camera looks, and how close
+  const IMG = '../assets/img/oj-juicer.webp';
+  // focus points are fractions of the photo (square): where the camera looks, and how close
   const STEPS = [
-    { n: '01', h: ['Load four', 'oranges.'], d: 'Drop four whole oranges into the orange pathway up top.', cap: 'Load your four oranges into the orange pathway at the top.', f: [.6, .15, 1.9], pin: 'The orange pathway' },
-    { n: '02', h: ['Cup under', 'the spout.'], d: 'Set your cup in the juice collection area, right under the tap.', cap: 'Place your cup under the juice collection area.', f: [.6, .8, 2.0], pin: 'Under the spout' },
-    { n: '03', h: ['Press green,', 'once.'], d: 'One press of the green start button. The machine does the rest.', cap: 'Press the green start button one time.', f: [.47, .5, 1.9], pin: 'Green start button' },
-    { n: '04', h: ['Knob off when', 'it’s full.'], d: 'Once your cup fills up, turn off the knob. Fresh OJ, $5 a cup.', cap: 'Once the cup is full, turn off the knob.', f: [.84, .44, 2.1], pin: 'The knob' },
+    { n: '01', h: ['Fill the', 'basket.'], d: 'Set four whole oranges in the basket on top. They feed in one at a time.', cap: 'Put four whole oranges in the wire basket on top.', f: [.5, .14, 1.8], pin: 'Basket' },
+    { n: '02', h: ['Cup under', 'the tap.'], d: 'Stand your cup on the drip tray, right under the juice tap.', cap: 'Set your cup on the drip tray, under the juice tap.', f: [.55, .79, 2.0], pin: 'Drip tray' },
+    { n: '03', h: ['Press', 'green.'], d: 'Press the green button on the side. Inside, each orange is halved and squeezed.', cap: 'Press the green start button on the side of the machine.', f: [.3, .41, 2.1], pin: 'Start' },
+    { n: '04', h: ['Close the tap,', 'press red.'], d: 'Cup full? Turn the tap closed, then press the red button to stop.', cap: 'Cup full? Close the tap, then press the red stop button.', f: [.57, .69, 2.1], pin: 'Tap' },
   ];
   const B = [1.6, 5.6, 9.4, 13.4, 17.6];   // step boundaries in seconds
 
@@ -40,7 +40,7 @@
         <div class="ojx__copy">
           <div class="ojx__block ojx__intro"><span class="tag">How to</span><h3><span class="ln"><span>Squeeze it</span></span><span class="ln"><span>yourself.</span></span></h3><p>Four whole oranges, one cup, no shortcuts.</p></div>
           ${STEPS.map((s, i) => `<div class="ojx__block ojx__s${i}"><span class="tag">Step ${s.n} of 04</span><b class="ojx__num">${s.n}</b><h3>${s.h.map(l => `<span class="ln"><span>${l}</span></span>`).join('')}</h3><p>${s.d}</p></div>`).join('')}
-          <div class="ojx__end"><b>$5</b><span>a cup</span><em>Pressed in front of you · No refills</em></div>
+          <div class="ojx__end"><b>4</b><span>oranges a cup</span><em>Squeezed in front of you</em></div>
         </div>
         <div class="ojx__tape" aria-hidden="true"><div>${'Fresh-squeezed · Four oranges · One cup · No shortcuts ✦ '.repeat(6)}</div></div>
         <button class="ojv__big" type="button" aria-label="Play the how-to"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
@@ -56,7 +56,7 @@
     const photo = q('.ojx__photo'), cam = q('.ojx__cam'), img = q('.ojx__cam img');
     const ring = q('.ojx__ring'), pin = q('.ojx__pin'), btn = q('.ojx__btn'), ripple = q('.ojx__ripple'), stream = q('.ojx__stream'), turn = q('.ojx__turn');
     const at = (el, fx, fy) => { el.style.left = fx * 100 + '%'; el.style.top = fy * 100 + '%'; };
-    at(btn, .47, .5); at(ripple, .47, .5); at(turn, .84, .44); at(stream, .608, .7);
+    at(btn, .272, .392); at(ripple, .272, .392); at(turn, .575, .672); at(stream, .556, .705);
     // camera: scale about the image and translate so the focus point lands mid-tile
     const camTo = (f) => () => {
       const W = photo.clientWidth, H = photo.clientHeight, iw = cam.clientWidth, ih = cam.clientHeight;
@@ -107,7 +107,7 @@
     // 01 — four oranges drop into the pathway, one by one
     qa('.ojx__o').forEach((o, i) => {
       const t = B[0] + 1.2 + i * .42;
-      tl.set(o, { left: (.53 + (i % 2) * .05) * 100 + '%', top: '6%' }, B[0])
+      tl.set(o, { left: (.46 + (i % 2) * .08) * 100 + '%', top: '4%' }, B[0])
         .to(o, { autoAlpha: 1, y: 0, duration: .55, ease: 'bounce.out' }, t)
         .to(o, { x: () => -(i % 2) * photo.clientWidth * .02, y: 30, scale: .3, autoAlpha: 0, duration: .35, ease: 'power2.in' }, t + .7);
     });

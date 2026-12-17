@@ -90,7 +90,7 @@ def header(file):
     links = "".join(link(h, l) for h, l in NAV)
     return f"""
 <!-- ============ Utility bar (Grayson: hours + phone strip) ============ -->
-<div class="util"><div class="util__in"><span>4013 Troutdale Hwy, Mouth of Wilson, VA</span><span class="util__mid">Café 6 am daily · Fuel 24 hours</span><span>Call ahead for today’s hours <a href="{TEL}">{PHONE}</a></span></div></div>
+<div class="util"><div class="util__in"><span>4013 Troutdale Hwy, Mouth of Wilson, VA</span><span class="util__mid">Café &amp; store 6 am daily · Fuel 24 hours</span><span>Call ahead for today’s hours <a href="{TEL}">{PHONE}</a></span></div></div>
 
 <!-- ============ Header ============ -->
 <header class="nav" id="top">
@@ -131,9 +131,8 @@ def footer():
         <p>A corner stop for a better pause.<br>Café, market and fuel at the foot of the Highlands.</p>
       </div>
       <div class="foot__col"><h3>Explore</h3>{explore}</div>
-      <div class="foot__col"><h3>Visit</h3><a href="{MAPS}" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="{TEL}">{PHONE}</a><span class="foot__muted">Café: weekdays 6 am – 10 pm, Sunday 6 am – 4 pm<br>Fuel: open 24 hours</span></div>
+      <div class="foot__col"><h3>Visit</h3><a href="{MAPS}" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="{TEL}">{PHONE}</a><span class="foot__muted">Café &amp; store<br>Weekdays 6 am – 10 pm<br>Sunday 6 am – 4 pm<br>Fuel pumps open 24 hours</span></div>
     </div>
-    <div class="foot__word" aria-hidden="true">Corner</div>
     <div class="foot__bottom">
       <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · 4013 Troutdale Hwy, Mouth of Wilson, Virginia</p>
       <p class="foot__now">It’s <b data-local-time>now</b> on Troutdale Hwy · <span data-local-mood>The coffee’s on.</span></p>

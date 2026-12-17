@@ -65,12 +65,12 @@
   $$('[data-gmap]').forEach(m => {
     const q = encodeURIComponent('Corner Market and Cafe, 4013 Troutdale Hwy, Mouth of Wilson, VA 24363');
     m.innerHTML = `
-      <iframe class="map__frame" title="Google Map: Corner Market & Café, 4013 Troutdale Hwy, Mouth of Wilson, VA" src="https://www.google.com/maps?q=${q}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <iframe class="map__frame" title="Google Map: Corner Market & Café, 4013 Troutdale Hwy, Mouth of Wilson, VA" src="https://maps.google.com/maps?q=${q}&t=m&z=${innerWidth < 810 ? 16 : 17}&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <div class="store store--g">
-        <span class="store__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>On Google Maps</span>
+        <span class="store__kicker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Visit the Corner Market &amp; Café</span>
         <h3>Corner Market &amp; Café</h3>
         <p>4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</p>
-        <ul class="store__hours"><li><span>Café, weekdays</span><b>6 am – 10 pm</b></li><li><span>Café, Sunday</span><b>6 am – 4 pm</b></li><li><span>Fuel pumps</span><b>24 hours</b></li></ul>
+        <p class="store__hk">Café &amp; store hours</p><ul class="store__hours"><li><span>Weekdays</span><b>6 am – 10 pm</b></li><li><span>Sunday</span><b>6 am – 4 pm</b></li><li><span>Fuel pumps</span><b>24 hours</b></li></ul>
         <div class="store__btns">
           <a class="pill pill--ink" href="${C.tel}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
           <a class="pill" href="https://www.google.com/maps/dir/?api=1&destination=${q}" target="_blank" rel="noopener">Get directions</a>
@@ -79,22 +79,35 @@
       </div>`;
   });
 
-  /* ---------- ice cream cone builder (no prices) ---------- */
+  /* ---------- ice cream cone builder: real photos, a scooper drops each change ---------- */
   $$('[data-cone]').forEach(box => {
-    let size = 'small', n = 2;
-    const read = $('[data-cone-read]', box), svg = $('.cone-ui__svg', box);
-    const draw = () => {
-      box.style.setProperty('--cone', size === 'big' ? 1.14 : .9);
-      ['sc1', 'sc2', 'sc3'].forEach((c, i) => svg.querySelector('.' + c).classList.toggle('on', i < n));
+    let size = 'small', n = 2, busy = null;
+    const read = $('[data-cone-read]', box), imgs = $$('[data-cone-img]', box), scoop = $('[data-scooper]', box);
+    const src = (s, k) => `../assets/img/v2/cone-${s}-${k}.webp`;
+    ['small', 'big'].forEach(s => [1, 2, 3].forEach(k => { const i = new Image(); i.src = src(s, k); }));
+    const sync = () => {
       read.textContent = `${size === 'big' ? 'Big' : 'Small'} cone, ${n} scoop${n > 1 ? 's' : ''}`;
       $$('[data-cone-size]', box).forEach(b => b.setAttribute('aria-checked', b.dataset.coneSize === size));
       $$('[data-scoops]', box).forEach(b => b.setAttribute('aria-checked', +b.dataset.scoops === n));
     };
+    const show = () => {
+      const cur = imgs.find(i => i.classList.contains('is-on')), nxt = imgs.find(i => i !== cur);
+      const want = src(size, n);
+      if (cur.getAttribute('src') === want) return;
+      scoop.classList.remove('dip'); void scoop.offsetWidth; scoop.classList.add('dip');
+      clearTimeout(busy);
+      busy = setTimeout(() => {
+        nxt.onload = () => { nxt.classList.add('is-on'); cur.classList.remove('is-on'); };
+        nxt.src = want;
+        if (nxt.complete && nxt.naturalWidth) nxt.onload();
+      }, 380);
+    };
     box.addEventListener('click', e => {
       const a = e.target.closest('[data-cone-size]'), b = e.target.closest('[data-scoops]');
-      if (a) size = a.dataset.coneSize; if (b) n = +b.dataset.scoops; if (a || b) draw();
+      if (a) size = a.dataset.coneSize; if (b) n = +b.dataset.scoops;
+      if (a || b) { sync(); show(); }
     });
-    draw();
+    sync();
   });
 
   /* ---------- header + drawer ---------- */
