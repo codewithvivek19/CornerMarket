@@ -21,7 +21,7 @@ body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body
 img{display:block; max-width:100%}
 a{color:inherit; text-decoration:none}
 button{font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0}
-h1,h2,h3,p,figure,blockquote,ol{margin:0; padding:0}
+h1,h2,h3,p,figure,blockquote,ol,ul{margin:0; padding:0}
 :focus-visible{outline:3px solid var(--ink); outline-offset:3px; border-radius:8px}
 ::selection{background:var(--sage); color:var(--ink)}
 .skip{position:absolute; left:16px; top:-60px; z-index:100; background:var(--ink); color:var(--paper); padding:10px 16px; border-radius:999px}
@@ -704,7 +704,7 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
 .facts .ticket{--notch:var(--paper); align-items:flex-start; flex-direction:column; justify-content:center; gap:8px; padding:24px}
 .facts .ticket b{font-size:36px}
 .facts .ticket span{font-size:17px; line-height:1.5}
-.facts a{text-decoration:underline; text-underline-offset:3px}
+.facts a:not(.pill){text-decoration:underline; text-underline-offset:3px}
 
 /* real map */
 .gmap{background:var(--cream); padding:90px 0 110px}
@@ -764,7 +764,7 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
 .contact__info .ticket{--notch:var(--cream); width:100%; flex-direction:column; align-items:flex-start; gap:6px; padding:22px 24px}
 .contact__info .ticket b{font-size:34px}
 .contact__info .ticket span{font-size:17px; line-height:1.5}
-.contact__info a{text-decoration:underline; text-underline-offset:3px}
+.contact__info a:not(.pill){text-decoration:underline; text-underline-offset:3px}
 
 /* merchandise */
 .aisles{background:var(--cream); padding:100px 0}
@@ -1460,3 +1460,42 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
 .ice .cone-ui__stage--photo{width:100%; min-width:0; height:auto; align-self:center; aspect-ratio:3/4}
 .cone-ph{object-position:50% 55%}
 @media (max-width:809px){ .ice .cone-ui__stage--photo{aspect-ratio:3/4} }
+
+/* =====================================================================
+   Mobile system (≤809px): one gutter, one radius scale, one button size
+   cards 20px · inner tiles 14px · pills 999px · buttons 48px tall
+   ===================================================================== */
+.foot__up{width:auto; height:auto; background:none; border-radius:0}
+@media (max-width:809px){
+  /* radius scale */
+  .aisle,.card,.coaster,.dcard,.fbox,.fticket,.hoursboard,.mbar,.mbar__card,.msweets,.mwings,.room,
+  .story__card,.story__board,.cone-ui,.note,.mfeature,.mblock__art,.mice__art,.msweets__art,.ojv__screen,
+  .ojx__photo,.phero__img,.map,.hanger__card,.mstar,.ojx__end{border-radius:20px}
+  .card__img,.dcard__img,.cone-ui__stage,.ticket,.mpick,.crust,.sweet,.paper{border-radius:14px}
+  .sticker{border-radius:12px}
+
+  /* card padding */
+  .aisle,.fbox,.hoursboard,.mbar,.msweets,.mwings,.room,.story__card,.note,.mbar__card{padding:22px 20px}
+  .ticket,.mpick{padding:20px}
+  .card{padding:12px 12px 20px}
+
+  /* buttons: one height, one padding, one type size */
+  .pill{min-height:48px; height:auto; padding:0 22px; font-size:15px; gap:8px}
+  .phero__ctas,.hero__ctas,.store__btns,.mcta__btns{display:grid; grid-template-columns:1fr; gap:10px; width:100%; max-width:360px; margin-inline:auto}
+  .phero__ctas .pill,.hero__ctas .pill,.store__btns .pill,.mcta__btns .pill{width:100%; height:48px; padding:0 18px; justify-content:center}
+  .store__btns{margin-inline:0; max-width:none; grid-template-columns:1fr 1fr}
+  .contact__info > .pill{width:100%; justify-content:center}
+
+  /* chips: same height and padding everywhere */
+  .cone-ui__seg,.mtabs a{min-height:40px; display:inline-flex; align-items:center; justify-content:center}
+
+  /* form fields */
+  .fbox input,.fbox select,.fbox textarea{font-size:16px; padding:12px 0}
+  .fbox .pill{width:100%; justify-content:center}
+
+  /* menu page: art tiles match the text column, lists sit on the gutter */
+  .mblock__art{width:100%; aspect-ratio:4/3; justify-self:stretch}
+  .mblock__art img.is-photo{object-position:50% 50%}
+  .mrow{padding:13px 0}
+  .mrow__d{font-size:15px}
+}
