@@ -13,7 +13,7 @@
   const art = (name, fb, alt = '') => `<img src="${IMG}v2/${name}.webp" data-fb="${IMG}${fb}" onload="if(this.src.indexOf('/v2/')>-1)this.classList.add('is-photo')" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=''}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
   const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   // a round "+" (rows, tiles) or a labelled pill (features, cards)
-  const add = (n, p, o = {}) => `<button type="button" class="${o.pill ? 'pill pill--ink add-pill' : 'add'}" data-add="${esc(n)}" data-price="${p}"${o.hook ? ` data-hook="${o.hook}"` : ''} aria-label="Add ${esc(n)} to your order">${o.pill ? `${PLUS}<span>${o.label || 'Add to order'}</span>` : PLUS}</button>`;
+  const add = (n, p, o = {}) => `<button type="button" class="${o.pill ? 'pill pill--ink add-pill' : 'add'}" data-add="${esc(n)}" data-price="${p}"${o.hook ? ` data-hook="${o.hook}"` : ''} aria-label="Add ${esc(n)} to your items">${o.pill ? `${PLUS}<span>${o.label || 'Add item'}</span>` : PLUS}</button>`;
 
   const row = (it, sec) => `<li class="mrow"><span class="mrow__n">${esc(it.n)}</span><i aria-hidden="true"></i><b class="mrow__p">${money(it.p)}</b>${add(it.n, it.p, { hook: it.hook })}${it.d ? `<span class="mrow__d">${esc(it.d)}</span>` : ''}</li>`;
   const pick = p => p ? `<div class="mpick ticket ticket--sky"><b>${esc(p.label)}</b><ul>${p.opts.map(([n, x]) => `<li>${esc(n)}${x ? ` <em>${/^\d/.test(x) ? '+$' + x : esc(x)}</em>` : ''}</li>`).join('')}</ul></div>` : '';

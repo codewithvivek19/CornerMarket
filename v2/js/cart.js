@@ -1,10 +1,12 @@
-/* Order cart + bottom dock (every page, every breakpoint).
-   - Any element with data-add="Name" data-price="6.75" adds to the order
+/* Added items list + bottom dock (every page, every breakpoint).
+   - Any element with data-add="Name" data-price="6.75" adds to the list
      (data-hook="pizza|wings" lets the menu page attach the chosen crust/toppings/sauce).
-   - The order lives in this browser only (localStorage), so it survives page changes.
-   - Nothing is charged online: the summary is sent by phone call, text message or copy. */
+   - The list lives in this browser only (localStorage), so it survives page changes.
+   - No direct online ordering: orders are placed on Uber Eats (UBER), or by phone or text. */
 (() => {
   const TEL = '+12765794440', PHONE = '+1 276-579-4440', KEY = 'corner-order-v1';
+  const UBER = 'https://www.order.store/store/corner-market-and-cafe/MAm30TLEQGOZM6IqsNmPCQ';
+  const uberBtn = `<a class="pill pill--ink" href="${UBER}" target="_blank" rel="noopener">Order on Uber Eats ↗</a>`;
   const onMenu = /menu\.html$/.test(location.pathname);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const fmt = n => '$' + n.toFixed(2);
@@ -23,17 +25,17 @@
 
   /* ---------- dock ---------- */
   document.body.insertAdjacentHTML('beforeend', `
-    <nav class="dock" aria-label="Order">
+    <nav class="dock" aria-label="Menu, added items and call">
       ${onMenu
         ? `<a class="dock__btn dock__btn--menu" href="#menu-root">${I.menu}<span>Sections</span></a>`
         : `<a class="dock__btn dock__btn--menu" href="menu.html">${I.menu}<span>See the menu</span></a>`}
-      <button class="dock__btn dock__btn--order" type="button" aria-haspopup="dialog" aria-controls="osheet">${I.bag}<span class="dock__lbl">My order</span><b class="dock__count" aria-hidden="true">0</b><span class="dock__total"></span></button>
+      <button class="dock__btn dock__btn--order" type="button" aria-haspopup="dialog" aria-controls="osheet">${I.bag}<span class="dock__lbl">Added items</span><b class="dock__count" aria-hidden="true">0</b><span class="dock__total"></span></button>
       <a class="dock__btn dock__btn--call" href="tel:${TEL}">${I.call}<span>Call</span></a>
     </nav>
     <div class="otoast" role="status" aria-live="polite"></div>
     <dialog class="osheet" id="osheet" aria-labelledby="osheet-h">
       <div class="osheet__in">
-        <header class="osheet__head"><h2 id="osheet-h">Your order</h2><button class="osheet__x" type="button" aria-label="Close">${I.x}</button></header>
+        <header class="osheet__head"><h2 id="osheet-h">Added items</h2><button class="osheet__x" type="button" aria-label="Close">${I.x}</button></header>
         <div class="osheet__body"></div>
         <footer class="osheet__foot"></footer>
       </div>
@@ -52,9 +54,9 @@
     dock.classList.toggle('has-items', n > 0);
     dock.querySelector('.dock__count').textContent = n;
     dock.querySelector('.dock__total').textContent = n ? fmt(total()) : '';
-    dock.querySelector('.dock__btn--order').setAttribute('aria-label', n ? `My order, ${n} item${n > 1 ? 's' : ''}, ${fmt(total())}` : 'My order, empty');
+    dock.querySelector('.dock__btn--order').setAttribute('aria-label', n ? `Added items, ${n} item${n > 1 ? 's' : ''}, ${fmt(total())}` : 'Added items, empty');
     if (!n) {
-      body.innerHTML = `<div class="osheet__empty"><b>Nothing here yet.</b><p>Tap the <span class="osheet__plus">+</span> next to anything on the menu and it lands here. When you’re ready, call or text the order in and it’ll be hot when you pull up.</p>${onMenu ? '' : '<a class="pill pill--ink" href="menu.html">Open the menu</a>'}</div>`;
+      body.innerHTML = `<div class="osheet__empty"><b>Nothing here yet.</b><p>Tap the <span class="osheet__plus">+</span> next to anything on the menu and it lands here. Ready to order? Place it on Uber Eats or call the café.</p>${uberBtn}${onMenu ? '' : '<a class="pill" href="menu.html">Open the menu</a>'}</div>`;
       foot.innerHTML = '';
       return;
     }
@@ -65,12 +67,12 @@
     const sms = `sms:${TEL}?&body=${encodeURIComponent(orderText())}`;
     foot.innerHTML = `
       <div class="osum"><span>${n} item${n > 1 ? 's' : ''}</span><b>${fmt(total())}</b></div>
-      <p class="onote">Prices from the printed menu, before tax. Nothing is charged online: call or text the order and pay at the counter.</p>
+      <p class="onote">Your list doesn’t carry over, so add the items again on Uber Eats. Prices there may differ.</p>
       <div class="oacts">
-        <a class="pill pill--ink" href="tel:${TEL}">${I.call} Call to place it</a>
-        <a class="pill" href="${sms}">Text it to ${PHONE}</a>
-        <button class="pill pill--paper" type="button" data-copy>Copy order</button>
-        <button class="olink" type="button" data-clear>Clear order</button>
+        ${uberBtn}
+        <a class="pill" href="tel:${TEL}">${I.call} Call the café</a>
+        <a class="pill pill--paper" href="${sms}">Text the list</a>
+        <div class="olinks"><button class="olink" type="button" data-copy>Copy list</button><button class="olink" type="button" data-clear>Clear list</button></div>
       </div>`;
   };
 
@@ -82,7 +84,7 @@
     const f = items.find(i => i.n === name);
     if (f) f.q += 1; else items.push({ n: name, p, q: 1 });
     save(); render(); bump();
-    show(`Added ${name} · ${count()} in your order`);
+    show(`Added ${name} · ${count()} added items`);
   };
 
   document.addEventListener('click', e => {
@@ -107,7 +109,7 @@
     if (e.target.closest('[data-clear]')) { items = []; save(); render(); }
     if (e.target.closest('[data-copy]')) {
       const t = orderText();
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => show('Order copied. Paste it into a text or email.'), () => show('Copy didn’t work here. Call ' + PHONE + ' instead.'));
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => show('List copied. Paste it into a text or email.'), () => show('Copy didn’t work here. Call ' + PHONE + ' instead.'));
     }
   });
   addEventListener('storage', e => { if (e.key === KEY) { try { items = JSON.parse(e.newValue || '[]'); } catch (x) { items = []; } render(); } });

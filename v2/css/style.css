@@ -946,7 +946,7 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
   .mtabs__full{display:none} .mtabs__short{display:inline}
 }
 @media (max-width:809px){
-  .dock{left:0; right:0; bottom:0; translate:none; border-radius:22px 22px 0 0; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); gap:6px; display:grid; grid-template-columns:1fr 1.25fr .7fr; background:rgba(250,247,240,.94)}
+  .dock{left:0; right:0; bottom:0; translate:none; border-radius:22px 22px 0 0; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); gap:6px; display:grid; grid-template-columns:1fr 1.5fr .5fr; background:rgba(250,247,240,.94)}
   .dock__btn{justify-content:center; height:52px; padding:0 10px; font-size:14.5px; gap:6px}
   .dock__total{display:none}
   .dock__btn--call span{display:none}
@@ -1498,4 +1498,19 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
   .mblock__art img.is-photo{object-position:50% 50%}
   .mrow{padding:13px 0}
   .mrow__d{font-size:15px}
+}
+
+/* added-items panel: full width on phones, compact actions so the list stays visible */
+.osheet{max-width:none}
+.oacts{grid-template-columns:1fr 1fr}
+.oacts > :first-child,.oacts > .olinks{grid-column:1 / -1}
+.oacts .pill{padding:0 12px}
+.olinks{display:flex; justify-content:center; gap:24px} .olinks .olink{padding:6px 4px}
+@media (max-width:809px){
+  .osheet__head{padding:14px 20px} .osheet__head h2{font-size:30px}
+  .osheet__body{padding:4px 20px}
+  .osheet__foot{padding:12px 20px calc(16px + env(safe-area-inset-bottom))}
+  .osheet__foot:empty{display:none}
+  .osum b{font-size:32px}
+  .onote{font-size:13px; margin:4px 0 10px}
 }

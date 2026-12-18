@@ -14,7 +14,7 @@
       <div class="card__img"><img src="${C.img}v2/${m.v2}.webp" data-fb="${C.img}${m.img}" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb='';this.classList.add('is-cut')}" alt="${m.n}" loading="lazy" decoding="async"></div>
       <h3>${m.n}</h3>
       <p>${m.d}</p>
-      <div class="card__foot"><b>${m.p}</b><button type="button" class="pill pill--ink add-pill" data-add="${m.n}" data-price="${m.p.replace('$', '')}" aria-label="Add ${m.n} to your order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add to order</span></button></div>
+      <div class="card__foot"><b>${m.p}</b><button type="button" class="pill pill--ink add-pill" data-add="${m.n}" data-price="${m.p.replace('$', '')}" aria-label="Add ${m.n} to your items"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Add item</span></button></div>
     </article>`).join('');
 
   /* ---------- FAQ accordion (first open, like the template) ---------- */
