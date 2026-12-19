@@ -8,7 +8,7 @@
   const mounts = [...document.querySelectorAll('[data-ojv]')];
   if (!mounts.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const IMG = '../assets/img/oj-juicer.webp';
+  const IMG = '/assets/img/oj-juicer.webp';
   // focus points are fractions of the photo (square): where the camera looks, and how close
   const STEPS = [
     { n: '01', h: ['Fill the', 'basket.'], d: 'Set four whole oranges in the basket on top. They feed in one at a time.', cap: 'Put four whole oranges in the wire basket on top.', f: [.5, .14, 1.8], pin: 'Basket' },

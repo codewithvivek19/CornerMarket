@@ -2,198 +2,284 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^\/v2(\/|$)/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/^\/v2\/?/,'/').replace(/(index)?\.html$|index$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Corner Market & Café — Mouth of Wilson, VA</title>
-<meta name="description" content="Breakfast, jumbo burgers, 12-inch pizza, wings, fresh-squeezed orange juice, groceries and fuel on Troutdale Hwy in Mouth of Wilson, Virginia. Call +1 276-579-4440.">
-<meta name="theme-color" content="#165234">
-<meta property="og:title" content="Corner Market & Café — Mouth of Wilson, VA">
-<meta property="og:description" content="Breakfast, jumbo burgers, 12-inch pizza, wings, fresh-squeezed orange juice, groceries and fuel on Troutdale Hwy in Mouth of Wilson, Virginia. Call +1 276-579-4440.">
-<meta property="og:image" content="assets/img/og-image.jpg">
-<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<title>Corner Market &amp; Café — Mouth of Wilson, Virginia</title>
+<meta name="description" content="Breakfast at sunup, jumbo burgers, 12-inch pizza, fresh-squeezed orange juice, groceries and fuel on Troutdale Hwy in Mouth of Wilson, Virginia. Call +1 276-579-4440.">
+<meta name="theme-color" content="#faf7f0">
+<meta property="og:title" content="Corner Market &amp; Café — Mouth of Wilson, Virginia">
+<meta property="og:description" content="Breakfast at sunup, jumbo burgers, 12-inch pizza, fresh-squeezed orange juice, groceries and fuel on Troutdale Hwy in Mouth of Wilson, Virginia. Call +1 276-579-4440.">
+<meta property="og:image" content="/assets/img/v2/og-v2.jpg">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lilita+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=35">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v2/css/style.css?v=15">
+<link rel="preload" as="image" crossorigin="anonymous" href="/assets/img/hero-cup-coffee.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="/assets/img/hero-cup-oj.webp">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
 
-<section class="skyhero" hidden aria-label="Welcome to Corner Market &amp; Café">
-  <div class="sky__bg"><img class="sky__img" alt="" decoding="async" fetchpriority="high"></div>
-  <div class="sky__marquee" aria-hidden="true"><div class="sky__track"><span>Hot coffee • Fresh-squeezed OJ • Jumbo burgers • Full tank •</span><span>Hot coffee • Fresh-squeezed OJ • Jumbo burgers • Full tank •</span></div></div>
-  <div class="sky__cups" aria-hidden="true">
-    <img class="sky__cup sky__cup--a" alt="" decoding="async">
-    <img class="sky__cup sky__cup--b" alt="" decoding="async">
+<!-- ============ Utility bar (Grayson: hours + phone strip) ============ -->
+<div class="util"><div class="util__in"><span>4013 Troutdale Hwy, Mouth of Wilson, VA</span><span class="util__mid">Café &amp; store 6 am daily · Fuel 24 hours</span><span>Call ahead for today’s hours <a href="tel:+12765794440">+1 276-579-4440</a></span></div></div>
+
+<!-- ============ Header ============ -->
+<header class="nav" id="top">
+  <div class="nav__in">
+    <a class="nav__logo" href="/" aria-label="Corner Market &amp; Café, home"><img src="/assets/img/logo.svg" alt="" width="906" height="594"></a>
+    <nav class="nav__links" aria-label="Primary"><a href="/" aria-current="page">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></nav>
+    <a class="pill pill--ink nav__cta nav__cta--menu" href="/menu">See the full menu</a>
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
-  <div class="wrap sky__copy">
-    <h1><span class="l">Hot coffee.</span> <span class="l l2">High country.</span></h1>
-    <p>Coffee that’s always on, orange juice pressed while you watch, and the whole Blue Ridge out the window. Mouth of Wilson, Virginia.</p>
-    <div class="sky__actions">
-      <a class="btn" href="menu.html">Explore the menu <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="sky__call" href="tel:+12765794440"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call ahead +1 276-579-4440</a>
-    </div>
+  <div class="drawer" id="drawer" hidden>
+    <a href="/" aria-current="page">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a>
+    <a class="pill" href="tel:+12765794440">Call +1 276-579-4440</a>
   </div>
-  <span class="sky__chip" aria-hidden="true"><i></i><span data-sky-time>The sky over Mouth of Wilson</span></span>
+</header>
+
+<main id="main">
+<!-- ============ 01 — Hero ============ -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__stage" data-gl="hero">
+    <h1 id="hero-h" class="hero__h"><span class="line">More than a store.</span><span class="line">A country tradition.</span></h1>
+    <canvas class="gl" aria-hidden="true"></canvas>
+    <img class="gl-fallback" src="/assets/img/hero-cup-oj.webp" alt="" aria-hidden="true">
+  </div>
+  <p class="hero__sub">Breakfast by sunrise. A jumbo burger by noon. A 12-inch pizza and a cold beer at sunset.</p>
+  <div class="hero__ctas"><a class="pill pill--ink" href="/menu">See the café menu</a><a class="pill" href="/find-us">Get directions</a></div>
 </section>
 
-<section class="hero" aria-label="Welcome to Corner Market &amp; Café">
-  <div class="hero__bg"></div><div class="hero__table"></div><div class="hero__beam"></div><div class="hero__shade"></div>
-  <div class="hero__obj">
-    <svg class="ribbon ribbon--back" viewBox="0 0 300 100" aria-hidden="true">
-      <path d="M -40 84 C 20 92, 70 72, 104 60 C 122 52, 152 48, 182 52 C 197 54, 205 58, 203 64" stroke-width="3.8"/>
-      <path d="M 98 66 C 104 55, 150 42, 196 37 C 240 32, 282 18, 345 8" stroke-width="3.8"/>
-    </svg>
-    <span class="hero__contact"></span>
-    <img src="assets/img/hero-burger.webp" alt="A double cheeseburger with melted cheese, pickles, tomato and lettuce" width="1100" height="900" fetchpriority="high">
-    <svg class="ribbon ribbon--front" viewBox="0 0 300 100" aria-hidden="true">
-      <path d="M 203 64 C 201 74, 172 80, 148 80 C 120 80, 95 75, 98 66" stroke-width="3.8"/>
-    </svg>
+<!-- ============ Under one roof (Grayson: "Everything a Highlands day needs") ============ -->
+<section class="under" aria-labelledby="under-h">
+  <div class="wrap">
+    <span class="tag tag--center reveal">Under one roof</span>
+    <h2 id="under-h" class="h1x split center"><span class="line">Everything a</span><span class="line">road day needs.</span></h2>
+    <p class="lede center reveal">A café griddle, an ice cream counter, an open bar, a market for the cabin, 24-hour pumps out front, and soon a bed for the night. All at one corner on Troutdale Hwy.</p>
+    <div class="dgrid">
+      <a class="dcard reveal" href="/menu"><div class="dcard__img"><img src="/assets/img/real/fireside.webp" alt="A table beside the stone fireplace with the fire lit" loading="lazy"></div><span class="dcard__k">Eat</span><h3>The Café</h3><p>Breakfast plates, jumbo burgers, 12" pizza, wings and fresh-squeezed OJ, off the flat-top all day.</p><span class="dcard__go">See the menu <i aria-hidden="true">→</i></span></a>
+      <a class="dcard reveal" href="/merchandise"><div class="dcard__img"><img src="/assets/img/real/market-card.webp" alt="Snack aisles and drink coolers inside the market" loading="lazy"></div><span class="dcard__k">Stock up</span><h3>Merchandise</h3><p>Groceries, beer, wine and cold drinks, camping gear and a little hardware for the road or the cabin.</p><span class="dcard__go">What we carry <i aria-hidden="true">→</i></span></a>
+      <a class="dcard reveal" href="/fuels"><div class="dcard__img"><img src="/assets/img/dept-fuel.jpg" alt="Fuel pumps under a canopy with mountains behind" loading="lazy"></div><span class="dcard__k">Fill up</span><h3>Fuels</h3><p>Pumps open 24 hours, plus propane tank fills. Top off before the climb into the Highlands.</p><span class="dcard__go">At the pump <i aria-hidden="true">→</i></span></a>
+      <a class="dcard reveal" href="#ice-cream"><div class="dcard__img"><img src="/assets/img/real/ice-case.webp" alt="The Hershey’s Ice Cream freezer with tubs in the case" loading="lazy"></div><span class="dcard__k">Treat yourself</span><h3>Ice Cream</h3><p>Hershey’s Ice Cream, hand-dipped. Small or big cone, one, two or three scoops.</p><span class="dcard__go">Build a cone <i aria-hidden="true">→</i></span></a>
+      <a class="dcard reveal" href="#bar"><div class="dcard__img"><img src="/assets/img/v2/dept-bar.webp" onerror="this.onerror=null;this.src='/assets/img/v2/bar-scene.svg'" alt="Illustration of a pint of beer, a wine bottle and a glass of red wine" loading="lazy"></div><span class="dcard__k">Pull up a stool</span><h3>Open Bar</h3><p>Cold beer and wine, poured at the corner. 21 and over.</p><span class="dcard__go">What’s pouring <i aria-hidden="true">→</i></span></a>
+      <a class="dcard dcard--soon dcard--inn reveal" href="/inn"><div class="dcard__img"><img src="/assets/img/dept-inn.webp" alt="A white glamping dome on a wooden deck above the Blue Ridge" loading="lazy"><span class="dcard__stamp">Coming soon</span><img class="ponera" src="/assets/img/ponera-logo.webp" alt="Ponera, where the wild roams free"></div><span class="dcard__k">Sleep at Ponera</span><h3>The Inn</h3><p>Glamping domes and glass pyramids, opening soon. Email us to ask about booking.</p><span class="dcard__go">Coming soon <i aria-hidden="true">→</i></span></a>
+    </div>
   </div>
-  <div class="hero__stk hero__stk--l" aria-hidden="true"><span class="stk" data-sticker="mug"></span></div>
-  <div class="hero__stk hero__stk--r" aria-hidden="true"><div class="blob">Burgers<br>from $5.50</div></div>
-  <div class="wrap hero__inner">
-    <h1><span class="l">Big burgers,</span> <span class="l l2">bigger mountains.</span></h1>
-    <div class="hero__bottom">
-      <div class="hero__cta"><a class="btn" href="menu.html">Explore the menu <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <div class="hero__call-wrap">
-        <p class="hero__lede">The corner stop on Troutdale Hwy — breakfast till dinner, 12" pizza, fresh-squeezed OJ and a full tank before the climb.</p>
-        <a class="hero__call" href="tel:+12765794440"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call ahead +1 276-579-4440</a>
+</section>
+
+<!-- ============ Hours + what we stock (Grayson: Store Hours / What We Stock) ============ -->
+<section class="stock" aria-labelledby="stock-h">
+  <div class="wrap stock__grid">
+    <div class="hoursboard reveal">
+      <span class="tag">Store hours</span>
+      <h2 id="stock-h" class="h2">Open early.</h2>
+      <ul class="hoursboard__list">
+        <li class="hoursboard__group">Café &amp; store</li>
+        <li><span>Weekdays</span><b>6 am – 10 pm</b></li>
+        <li><span>Sunday</span><b>6 am – 4 pm</b></li>
+        <li class="hoursboard__group">Fuel pumps</li>
+        <li><span>Every day</span><b>Open 24 hours</b></li>
+      </ul>
+      <p class="hoursboard__note">Call ahead and your order will be hot when you pull in.</p>
+      <a class="pill" href="tel:+12765794440">Call +1 276-579-4440</a>
+    </div>
+    <div class="stocklist">
+      <h2 class="h2 split">What we stock.</h2>
+      <div class="stocklist__cols">
+        <div class="reveal"><h3>Everyday essentials</h3><ul><li>Groceries</li><li>Beer, wine &amp; cold drinks</li><li>Snacks &amp; jerky</li><li>Household items</li><li>Medicines &amp; first aid</li></ul></div>
+        <div class="reveal"><h3>On the road</h3><ul><li>24-hour fuel &amp; propane</li><li>Motor oil &amp; fluids</li><li>Camping gear &amp; accessories</li><li>Firewood &amp; charcoal</li><li>Corner goods</li></ul></div>
+      </div>
+      <a class="pill pill--ink reveal" href="/merchandise">See everything we carry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — The menu ============ -->
+<section class="menu" id="menu" aria-labelledby="menu-h">
+  <div class="tape tape--flat" aria-hidden="true"><div class="tape__track" data-marquee>Breakfast · Burgers · Pizza · Fresh OJ ✦ Breakfast · Burgers · Pizza · Fresh OJ ✦ Breakfast · Burgers · Pizza · Fresh OJ ✦ </div></div>
+  <div class="wrap">
+    <div class="menu__head">
+      <h2 id="menu-h" class="h2 split">Find your usual.</h2>
+      <p class="lede reveal">From two eggs at sunup to a 12" pizza at supper.<br>Six ways to fill up on Troutdale Hwy.</p>
+    </div>
+    <div class="cards" data-cards></div>
+    <div class="menu__more reveal"><a class="pill pill--ink" href="/menu">See the full menu</a></div>
+  </div>
+  <div class="tape tape--flat tape--b" aria-hidden="true"><div class="tape__track" data-marquee data-dir="-1">Breakfast · Burgers · Pizza · Fresh OJ ✦ Breakfast · Burgers · Pizza · Fresh OJ ✦ Breakfast · Burgers · Pizza · Fresh OJ ✦ </div></div>
+</section>
+
+<!-- ============ Fresh OJ how-to (2D motion graphic) ============ -->
+<section class="ojs" id="oj" aria-labelledby="oj-h">
+  <div class="wrap ojs__grid">
+    <div class="ojs__copy">
+      <span class="tag reveal">Fresh-squeezed OJ</span>
+      <h2 id="oj-h" class="h2 split"><span class="line">Squeezed</span><span class="line">while you watch.</span></h2>
+      <p class="lede reveal">Four whole oranges, one cup, no shortcuts. You run the press yourself, and it takes about a minute.</p>
+      <figure class="ojs__real reveal"><img src="/assets/img/real/juicer.webp" alt="The orange juicer on its barrel table, with a basket full of oranges on top" loading="lazy"><figcaption>The real one, on its barrel</figcaption></figure>
+    </div>
+    <div class="reveal" data-ojv></div>
+  </div>
+</section>
+
+<!-- ============ Ice cream ============ -->
+<section class="ice" id="ice-cream" aria-labelledby="ice-h">
+  <span class="ice__blob ice__blob--a" aria-hidden="true"></span><span class="ice__blob ice__blob--b" aria-hidden="true"></span><span class="ice__blob ice__blob--c" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="ice__head">
+      <span class="tag reveal">Ice cream counter</span>
+      <h2 id="ice-h" class="h1x split center"><span class="line">Hand-dipped.</span><span class="line">Stacked high.</span></h2>
+      <p class="lede center reveal">A cone for the road or a treat after the trail. Pick your cone, pick your scoops, and ask what’s in the case today.</p>
+    </div>
+    <div class="ice__grid">
+      <figure class="ice__photo reveal">
+        <img src="/assets/img/v2/ice-hero.webp" onerror="this.onerror=null;this.src='/assets/img/icecream-hero.jpg'" alt="A tall hand-dipped ice cream cone against green hills" loading="lazy">
+        <span class="sticker sticker--label ice__sticker"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"/></svg>Hand-dipped daily</span>
+        <span class="ice__seal" aria-hidden="true"><b>1–3</b><small>scoops</small></span>
+      </figure>
+      <div class="cone-ui reveal" data-cone>
+        <div class="cone-ui__stage cone-ui__stage--photo" aria-hidden="true">
+          <img class="cone-ph is-on" data-cone-img src="/assets/img/v2/cone-small-2.webp" alt="" draggable="false">
+          <img class="cone-ph" data-cone-img alt="" draggable="false">
+          <img class="cone-scooper" data-scooper src="/assets/img/v2/ice-scooper.webp" alt="" draggable="false">
+          <span class="cone-ui__label" data-cone-read>Small cone, 2 scoops</span>
+        </div>
+        <div class="cone-ui__picks">
+          <p class="cone-ui__step">1 · Your cone</p>
+          <div class="cone-ui__sizes" role="radiogroup" aria-label="Cone">
+            <button type="button" role="radio" aria-checked="true" data-cone-size="small"><img src="/assets/img/v2/cone-small-1.webp" alt="" loading="lazy"><span><b>Small cone</b><em>A classic for one</em></span></button>
+            <button type="button" role="radio" aria-checked="false" data-cone-size="big"><img src="/assets/img/v2/cone-big-1.webp" alt="" loading="lazy"><span><b>Big cone</b><em>For a bigger day</em></span></button>
+          </div>
+          <p class="cone-ui__step">2 · Your scoops</p>
+          <div class="cone-ui__seg" role="radiogroup" aria-label="Scoops">
+            <button type="button" role="radio" aria-checked="false" data-scoops="1">1 scoop</button>
+            <button type="button" role="radio" aria-checked="true" data-scoops="2">2 scoops</button>
+            <button type="button" role="radio" aria-checked="false" data-scoops="3">3 scoops</button>
+          </div>
+          <p class="cone-ui__note">Flavors change with the season, so ask at the counter what’s in the case today.</p>
+          <a class="pill pill--ink" href="/menu#ice-cream">See ice cream on the menu</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tape tape--flat ice__tape" aria-hidden="true"><div class="tape__track" data-marquee>Hand-dipped · Small cone · Big cone · One, two or three scoops ✦ Hand-dipped · Small cone · Big cone · One, two or three scoops ✦ </div></div>
+</section>
+
+<!-- ============ Open bar ============ -->
+<section class="bar" id="bar" aria-labelledby="bar-h">
+  <div class="wrap bar__grid">
+    <div class="bar__copy">
+      <span class="tag reveal">Open bar</span>
+      <h2 id="bar-h" class="h1x split"><span class="line">Pull up</span><span class="line">a stool.</span></h2>
+      <p class="lede reveal">Cold beer and good wine, poured at the corner after a long drive or a long hike. Ask the counter what’s pouring today.</p>
+      <div class="bar__cards">
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--honey"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-beer"/></svg></span><h3>Beer</h3><p>Ice-cold bottles and cans, with local picks when we can get them.</p></article>
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--rose"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wine"/></svg></span><h3>Wine</h3><p>Red, white and rosé, by the glass or the bottle.</p></article>
+        <article class="coaster reveal"><span class="coaster__stamp coaster__stamp--sage"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-cocktail"/></svg></span><h3>Cocktails</h3><p>Mixed drinks made at the bar. Ask what’s shaking today.</p></article>
+      </div>
+      <p class="bar__note reveal">21 and over with a valid ID. Please drink responsibly and never drink and drive.</p>
+      <a class="pill reveal" href="/menu#bar">See the bar on the menu</a>
+    </div>
+    <figure class="bar__art reveal"><img src="/assets/img/v2/bar-hero.webp" onerror="this.onerror=null;this.src='/assets/img/v2/bar-scene.svg'" alt="Illustration of a pint of beer, a wine bottle and a glass of red wine" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- ============ 05 — Our story ============ -->
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <span class="tag tag--center reveal">Our story</span>
+    <div class="story__grid">
+      <div class="story__photo reveal">
+        <img src="/assets/img/real/drinks-corner.webp" alt="A café table in front of the drinks station" loading="lazy">
+        <div class="story__card">
+          <span class="medal medal--sage medal--sm"><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg></span>
+          <h2 id="story-h" class="h3"><span class="line">A place for</span><span class="line">good company.</span></h2>
+          <svg class="squiggle" viewBox="0 0 120 12" aria-hidden="true"><path d="M2 6c8-6 12 6 20 0s12 6 20 0 12 6 20 0 12 6 20 0 12 6 20 0 12 6 16 0"/></svg>
+          <p>Corner Market &amp; Café is the stop on Troutdale Highway where hikers, haulers and neighbors all end up at the same counter. Two eggs and a biscuit, a familiar order, and a little calm before the climb.</p>
+        </div>
+      </div>
+      <div class="story__board reveal">
+        <div class="paper"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="note">
+          <h2 class="h3">Fill up. Slow down.</h2>
+          <p>Grab a cone for the road, fill the cooler, top off the tank. There’s more than one way to make the corner your stop.</p>
+          <a class="pill" href="#menu">See the menu</a>
+        </div>
+        <span class="seal-sm" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section about" id="story">
+<!-- ============ Step inside (client photos) ============ -->
+<section class="real" aria-labelledby="real-h">
   <div class="wrap">
-    <h2 class="split">A little griddle.<br>A lot of mountain.</h2>
-    <div class="about__grid">
-      <div class="about__photo"><span data-img="story-counter" data-alt="A café counter with green stools in warm morning light"></span></div>
-      <div class="about__copy">
-        <span class="stk" data-sticker="burger" data-pop aria-hidden="true"></span>
-        <p data-reveal>We’re Corner Market &amp; Café — the stop on Troutdale Highway where hikers, haulers and neighbors all end up at the same counter.</p>
-        <p data-reveal>Two eggs and a biscuit at sunup. Jumbo burgers off the flat-top by noon. A 12" pizza and a double order of wings when the day’s done. In between: coffee, cold drinks and whatever you forgot to pack.</p>
-        <a class="btn btn--forest" href="menu.html" data-reveal>See the full menu <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
+    <span class="tag tag--center reveal">Step inside</span>
+    <h2 id="real-h" class="h1x split center"><span class="line">Pine walls.</span><span class="line">Plenty of seats.</span></h2>
+    <div class="real__grid">
+      <figure class="real__t real__t--big reveal"><img src="/assets/img/real/dining-tall.webp" alt="The dining room: pine log walls, wooden booths and tables, and “Eat Hearty!” on the wall" loading="lazy"><figcaption>The dining room</figcaption></figure>
+      <figure class="real__t reveal"><img src="/assets/img/real/craft-top.webp" alt="Wood-burned spoons, spatulas and a flower-pattern serving board hanging on a rack" loading="lazy"><figcaption>Wood-burned kitchen pieces</figcaption></figure>
+      <figure class="real__t reveal"><img src="/assets/img/real/gift-top.webp" alt="Sunglasses, stickers, pocket knives and painted wood pieces on the gift shelves" loading="lazy"><figcaption>Shades, stickers and pocket knives</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0" aria-labelledby="fav-h">
-  <div class="wrap"><div class="head"><h2 class="split" id="fav-h">Counter Favorites</h2><p>Off the flat-top and out of the fryer — the plates folks drive the long way for.</p></div></div>
-  <div data-c="favorites"></div>
-</section>
-
-<section class="section builder" id="builder" aria-labelledby="bld-h">
+<!-- ============ 07 — Find us ============ -->
+<section class="find" id="find" aria-labelledby="find-h">
   <div class="wrap">
-    <div class="head"><h2 class="split" id="bld-h">Build it your way.</h2><p>Stack a burger, top a pizza, pick your dip or dressing. Every option and price is straight off our menu — then call it in.</p></div>
-    <div data-c="builder"></div>
+    <span class="tag tag--center reveal">Find us</span>
+    <h2 id="find-h" class="h1x split center"><span class="line">Visit the Corner</span><span class="line">Market &amp; Café.</span></h2>
+    <p class="lede center reveal">4013 Troutdale Hwy, Mouth of Wilson, VA 24363. Café and store open from 6 am, fuel 24 hours.</p>
+    <div class="map map--g reveal" data-gmap></div>
   </div>
 </section>
-
-<section class="section dark" id="order" style="text-align:center" aria-labelledby="order-h">
-  <div class="wrap">
-    <div class="head"><h2 class="split" id="order-h">How to order</h2><p>Walk up, call ahead, or grab it on the way through.</p></div>
-    <div class="deck" tabindex="0" role="group" aria-roledescription="card stack" aria-label="Ways to order. Tap, press Enter or swipe for the next card.">
-      <article class="deck__card">
-        <div class="deck__art"><img src="assets/img/cut-sandwich.webp" alt="" loading="lazy"></div>
-        <div class="deck__body"><h3>Walk up to the counter.</h3><p>Order at the register and we’ll bring it out hot. Entrées come with two sides and your choice of bread.</p><a class="btn btn--sm" href="menu.html">Browse the menu</a></div>
-      </article>
-      <article class="deck__card">
-        <div class="deck__art deck__art--mustard"><img src="assets/img/cut-burger.webp" alt="" loading="lazy"></div>
-        <div class="deck__body"><h3>Call it in.</h3><p>Ring +1 276-579-4440 and it’ll be ready when you pull up. Use the builder to figure out your order first.</p><a class="btn btn--sm btn--forest" href="tel:+12765794440"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call now</a></div>
-      </article>
-      <article class="deck__card">
-        <div class="deck__art"><img src="assets/img/cut-pizza.webp" alt="" loading="lazy"></div>
-        <div class="deck__body"><h3>Pizza night, sorted.</h3><p>Any 12" pizza is $11.99, each extra $10.99. Add a double order of wings and it’s the $21.19 combo.</p><a class="btn btn--sm" href="menu.html#part-pizza-wings">Pizza &amp; wings</a></div>
-      </article>
-      <article class="deck__card">
-        <div class="deck__art"><img src="assets/img/cut-eggs.webp" alt="" loading="lazy"></div>
-        <div class="deck__body"><h3>Breakfast, too.</h3><p>Two eggs and bacon, biscuits and gravy, omelets and the $9.50 Double Deal.</p><a class="btn btn--sm" href="menu.html#part-breakfast">Breakfast menu</a></div>
-      </article>
-    </div>
-    <div class="deck-meta">
-      <button class="round-btn" data-deck-prev aria-label="Previous card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <div class="deck__dots" aria-hidden="true"></div>
-      <span data-deck-live aria-live="polite">1 of 4</span>
-      <button class="round-btn" data-deck-next aria-label="Next card"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </div>
-  </div>
-  <div class="scallop-b"></div>
-</section>
-
-<section class="section juice" id="juice" aria-label="Fresh-squeezed orange juice">
-  <div class="wrap"><div data-c="juice"></div></div>
-</section>
-
-<section class="section" style="padding-top:clamp(40px,6vw,80px)" aria-labelledby="dept-h">
-  <div class="wrap">
-    <div class="head"><h2 class="split" id="dept-h">Everything else on the corner</h2><p>Ice cream for the road, groceries for the cabin, fuel for the climb — and soon, a bed upstairs.</p></div>
-    <div data-c="depts"></div>
-  </div>
-</section>
-
-<section class="section kraft" id="store" aria-labelledby="store-h">
-  <div class="wrap">
-    <div class="head head--left"><h2 class="split" id="store-h">What’s on the shelves</h2><p>A little bit of everything. If you need it on the trail, on the road or back at the cabin, chances are it’s here.</p></div>
-    <div data-c="store"></div>
-  </div>
-</section>
-
-<section class="section inn" id="inn" aria-labelledby="inn-h">
-  <div class="wrap"><div class="inn__grid">
-      <div>
-        <h2 class="split" id="inn-h">The Inn is <em>still</em> asleep.</h2>
-        <p class="inn__lede" data-reveal>Above the café, a few quiet rooms are getting their quilts, their mountain-view windows and their very first coffee pot. We’re not taking bookings yet — the keys haven’t even been cut.</p>
-        <ul class="todo" aria-label="Before we open">
-          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Pick the paint</span></li>
-          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Hang the porch light</span></li>
-          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Fluff every pillow</span></li>
-          <li><svg class="box" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path class="tick" d="M7 15l6 6 11-13"/></svg><span class="t">Cut the room keys</span></li>
-        </ul>
-        <a class="btn btn--forest" href="inn.html" style="margin-top:28px">Sign the guest book <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="inn__props" aria-hidden="true">
-        <div class="hook"></div>
-        <div class="hanger"><div class="hanger__body"><small>Please do not disturb</small><strong>Rooms still dreaming</strong><p>Sanding floors, ironing curtains, arguing about the wallpaper.</p><span class="stk" data-sticker="moon"></span></div></div>
-        <div class="keyfob"><div class="keyfob__ring"></div><div class="keyfob__tag"><span>Room</span><b>No. 1</b><span>The Corner Inn</span></div>
-          <svg class="keyfob__key" viewBox="0 0 30 84"><rect x="11" y="0" width="8" height="70" rx="3" fill="currentColor"/><path d="M19 52h8v6h-8zM19 62h6v6h-6z" fill="currentColor"/></svg></div>
-      </div>
-    </div></div>
-</section>
-
-<section class="section" id="visit" aria-labelledby="visit-h">
-  <div class="wrap">
-    <div class="head"><h2 class="split" id="visit-h">Come on in.</h2><p>Pull off the highway for a hot plate, a full tank and directions to wherever you’re headed next.</p></div>
-    <div data-c="map"></div>
-  </div>
-</section>
-
-<section class="section faq" id="faq" style="padding-top:0" aria-labelledby="faq-h">
-  <div class="wrap faq__grid">
-    <div><h2 class="split" id="faq-h">A few things worth knowin’.</h2><a class="btn" href="tel:+12765794440" data-reveal><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Ask us</a></div>
-    <div data-c="faq" data-reveal></div>
-  </div>
-</section>
-
-
-<section class="section--tight"><div class="wrap">
-  <div class="cta" data-reveal>
-    <div><h2 class="split">Hungry yet?</h2><p>4013 Troutdale Hwy, Mouth of Wilson. The griddle’s hot and the coffee’s on.</p>
-      <div class="cta__btns" style="margin-top:22px"><a class="btn btn--forest" href="tel:+12765794440"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call +1 276-579-4440</a><a class="btn btn--cream" href="https://www.google.com/maps/search/?api=1&query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> Directions</a></div></div>
-    <img src="assets/img/cut-burger.webp" alt="" loading="lazy">
-  </div>
-</div></section>
 </main>
+
+<!-- ============ Footer ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand">
+        <img src="/assets/img/logo-cream.svg" alt="Corner Market &amp; Café" width="906" height="594">
+        <p>A corner stop for a better pause.<br>Café, market and fuel at the foot of the Highlands.</p>
+      </div>
+      <div class="foot__col"><h3>Explore</h3><a href="/">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn</a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></div>
+      <div class="foot__col"><h3>Visit</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="tel:+12765794440">+1 276-579-4440</a><span class="foot__muted">Café &amp; store<br>Weekdays 6 am – 10 pm<br>Sunday 6 am – 4 pm<br>Fuel pumps open 24 hours</span></div>
+    </div>
+    <div class="foot__bottom">
+      <p class="foot__legal">© <span data-year>2026</span> Corner Market &amp; Café · 4013 Troutdale Hwy, Mouth of Wilson, Virginia</p>
+      <p class="foot__now">It’s <b data-local-time>now</b> on Troutdale Hwy · <span data-local-mood>The coffee’s on.</span></p>
+      <a class="foot__up" href="#top">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mtn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M2 20 9 8l4 6 3-4 6 10z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m7.3 11 1.7 1.5L11 11"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.2 1 2 0 3.4M12 3c-1 1.2 1 2 0 3.4"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.7 1.3 2.5 2 2.5-1-3 0-6 1-8z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7zM19 16c.2 1.6.8 2.3 2.4 2.5-1.6.2-2.2.9-2.4 2.5-.2-1.6-.8-2.3-2.4-2.5 1.6-.2 2.2-.9 2.4-2.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/></symbol>
+  <symbol id="i-beer" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 16h22l-2 26H12z"/><path d="M32 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-5"/><path d="M9 16c0-5 4-7 7-5 2-4 8-4 10 0 3-2 7 0 7 5"/><path d="M18 24v12M24 24v12"/></g></symbol>
+  <symbol id="i-wine" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M15 6h18c1 12-3 20-9 20s-10-8-9-20z"/><path d="M16 15h16"/><path d="M24 26v14M16 42h16"/></g></symbol>
+  <symbol id="i-cocktail" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M9 9h30L24 26z"/><path d="M14 14h20"/><path d="M24 26v14M16 42h16"/><path d="M30 5l-4 9"/><circle cx="33" cy="8" r="3"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 7 8.5-7"/></g></symbol>
+  <symbol id="i-soda" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M14 14h20l-3 28H17z"/><path d="M12 14h24"/><path d="M26 14l4-9 5 2"/><path d="M16 24h16"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></g></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/DrawSVGPlugin.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="assets/js/data.js?v=33" defer></script>
-<script src="assets/js/stickers.js?v=30" defer></script>
-<script src="assets/js/layout.js?v=30" defer></script>
-<script src="assets/js/components.js?v=30" defer></script>
-<script src="assets/js/skyhero.js?v=30" defer></script>
-<script src="assets/js/motion.js?v=30" defer></script>
+<script src="/v2/js/content.js?v=15" defer></script>
+<script src="/v2/js/main.js?v=15" defer></script>
+<script src="/v2/js/oj.js?v=15" defer></script>
+<script src="/v2/js/cart.js?v=15" defer></script>
+<script type="module" src="/v2/js/gl.js?v=15"></script>
 </body>
 </html>

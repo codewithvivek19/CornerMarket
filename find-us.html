@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^\/v2(\/|$)/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/^\/v2\/?/,'/').replace(/(index)?\.html$|index$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Café menu — Corner Market &amp; Café</title>
-<meta name="description" content="The full Corner Market &amp; Café menu with prices: breakfast plates, omelets, biscuits, 12-inch pizza, wings, burgers, sandwiches, hoagies, entrées, salads, kitchen creations, coffee and pastries.">
+<title>Find us — Corner Market &amp; Café</title>
+<meta name="description" content="Directions, map, phone and hours for Corner Market &amp; Café at 4013 Troutdale Hwy, Mouth of Wilson, VA 24363.">
 <meta name="theme-color" content="#faf7f0">
-<meta property="og:title" content="Café menu — Corner Market &amp; Café">
-<meta property="og:description" content="The full Corner Market &amp; Café menu with prices: breakfast plates, omelets, biscuits, 12-inch pizza, wings, burgers, sandwiches, hoagies, entrées, salads, kitchen creations, coffee and pastries.">
-<meta property="og:image" content="../assets/img/v2/og-v2.jpg">
-<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Find us — Corner Market &amp; Café">
+<meta property="og:description" content="Directions, map, phone and hours for Corner Market &amp; Café at 4013 Troutdale Hwy, Mouth of Wilson, VA 24363.">
+<meta property="og:image" content="/assets/img/v2/og-v2.jpg">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
-<link rel="preload" as="image" crossorigin="anonymous" href="../assets/img/hero-burger.webp">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="/v2/css/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,44 +24,44 @@
 <!-- ============ Header ============ -->
 <header class="nav" id="top">
   <div class="nav__in">
-    <a class="nav__logo" href="index.html" aria-label="Corner Market &amp; Café, home"><img src="../assets/img/logo.svg" alt="" width="906" height="594"></a>
-    <nav class="nav__links" aria-label="Primary"><a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn <em class="soon-dot">Soon</em></a><a href="menu.html" aria-current="page">Café</a><a href="merchandise.html">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a></nav>
-    <a class="pill nav__cta" href="tel:+12765794440">Call to order</a>
+    <a class="nav__logo" href="/" aria-label="Corner Market &amp; Café, home"><img src="/assets/img/logo.svg" alt="" width="906" height="594"></a>
+    <nav class="nav__links" aria-label="Primary"><a href="/">Home</a><a href="/find-us" aria-current="page">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></nav>
+    <a class="pill pill--ink nav__cta nav__cta--menu" href="/menu">See the full menu</a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn <em class="soon-dot">Soon</em></a><a href="menu.html" aria-current="page">Café</a><a href="merchandise.html">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a>
+    <a href="/">Home</a><a href="/find-us" aria-current="page">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a>
     <a class="pill" href="tel:+12765794440">Call +1 276-579-4440</a>
   </div>
 </header>
 
 <main id="main">
-<section class="mhero" aria-labelledby="mh-h">
-  <div class="mhero__stage" data-gl="menu">
-    <span class="tag mhero__tag">The menu</span>
-    <h1 id="mh-h" class="hero__h mhero__h"><span class="line">The menu.</span></h1>
-    <canvas class="gl" aria-hidden="true"></canvas>
-    <img class="gl-fallback" src="../assets/img/hero-burger.webp" alt="" aria-hidden="true">
+<section class="phero phero--short" aria-labelledby="ph-h">
+  <div class="wrap phero__in">
+    <span class="tag reveal">Find us</span>
+    <h1 id="ph-h" class="h1x phero__h split center"><span class="line">Find the</span><span class="line">corner.</span></h1>
+    <p class="phero__sub reveal">4013 Troutdale Hwy, Mouth of Wilson, Virginia. Pull off the highway for a hot plate, a full tank and directions to wherever you’re headed next.</p>
+    <div class="phero__ctas reveal"><a class="pill pill--ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener">Get directions</a><a class="pill" href="tel:+12765794440">Call +1 276-579-4440</a></div>
   </div>
-  <p class="hero__sub">Breakfast, burgers, 12-inch pizza and wings, lunch and dinner plates, hand-dipped ice cream, the open bar, coffee and pastries at Corner Market &amp; Café in Mouth of Wilson, VA.</p>
+  <div class="wrap"><figure class="phero__img reveal"><img src="/assets/img/real/dining-wide.webp" alt="The dining room: pine log walls, wooden booths and tables, and “Eat Hearty!” on the wall" fetchpriority="high"></figure></div>
 </section>
 
-<nav class="mtabs" aria-label="Menu sections"><div class="mtabs__in" data-tabs><span class="mtabs__ink" aria-hidden="true"></span></div><div class="mtabs__subs" data-subs></div></nav>
+<section class="facts" aria-label="Address, phone and hours">
+  <div class="wrap facts__row">
+    <div class="ticket ticket--sky reveal"><b>Where</b><span>4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</span></div>
+    <div class="ticket ticket--sage reveal"><b>Call</b><span><a href="tel:+12765794440">+1 276-579-4440</a><br>Order ahead from the road</span></div>
+    <div class="ticket ticket--honey reveal"><b>When</b><span>Café &amp; store: weekdays 6 am – 10 pm<br>Sunday 6 am – 4 pm · Fuel 24 hours</span></div>
+  </div>
+</section>
 
-<div id="menu-root"></div>
-
-<section class="real real--menu" aria-labelledby="real-h">
+<section class="find" id="find" aria-labelledby="find-h">
   <div class="wrap">
-    <span class="tag tag--center reveal">Dine in</span>
-    <h2 id="real-h" class="h1x split center"><span class="line">Grab a table.</span></h2>
-    <div class="real__grid real__grid--two">
-      <figure class="real__t reveal"><img src="../assets/img/real/dining-wide.webp" alt="The dining room: pine log walls, wooden booths and tables, and “Eat Hearty!” on the wall" loading="lazy"><figcaption>The dining room</figcaption></figure>
-      <figure class="real__t reveal"><img src="../assets/img/real/fireside.webp" alt="A table beside the stone fireplace with the fire lit" loading="lazy"><figcaption>Seats by the fire</figcaption></figure>
-    </div>
+    <span class="tag tag--center reveal">On the map</span>
+    <h2 id="find-h" class="h1x split center"><span class="line">Right on</span><span class="line">Troutdale Hwy.</span></h2>
+    <p class="lede center reveal">Tap the map to move around, or call and we’ll talk you in.</p>
+    <div class="map map--g reveal" data-gmap></div>
   </div>
 </section>
-
-<section class="advisory"><div class="wrap"><p data-advisory></p></div></section>
 
 </main>
 
@@ -71,10 +70,10 @@
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <img src="../assets/img/logo-cream.svg" alt="Corner Market &amp; Café" width="906" height="594">
+        <img src="/assets/img/logo-cream.svg" alt="Corner Market &amp; Café" width="906" height="594">
         <p>A corner stop for a better pause.<br>Café, market and fuel at the foot of the Highlands.</p>
       </div>
-      <div class="foot__col"><h3>Explore</h3><a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn</a><a href="menu.html">Café</a><a href="merchandise.html">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a></div>
+      <div class="foot__col"><h3>Explore</h3><a href="/">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn</a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></div>
       <div class="foot__col"><h3>Visit</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="tel:+12765794440">+1 276-579-4440</a><span class="foot__muted">Café &amp; store<br>Weekdays 6 am – 10 pm<br>Sunday 6 am – 4 pm<br>Fuel pumps open 24 hours</span></div>
     </div>
     <div class="foot__bottom">
@@ -108,12 +107,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/content.js?v=14" defer></script>
-<script src="js/menu-data.js?v=14" defer></script>
-<script src="js/menu.js?v=14" defer></script>
-<script src="js/main.js?v=14" defer></script>
-<script src="js/oj.js?v=14" defer></script>
-<script src="js/cart.js?v=14" defer></script>
-<script type="module" src="js/gl.js?v=14"></script>
+<script src="/v2/js/content.js?v=15" defer></script>
+<script src="/v2/js/main.js?v=15" defer></script>
+<script src="/v2/js/cart.js?v=15" defer></script>
 </body>
 </html>

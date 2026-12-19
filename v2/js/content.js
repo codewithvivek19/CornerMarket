@@ -2,7 +2,7 @@
 window.CORNER = {
   tel: 'tel:+12765794440',
   phone: '+1 276-579-4440',
-  img: '../assets/img/',
+  img: '/assets/img/',
   /* Forms: paste a Web3Forms access key to switch them on.
      endpoint 'https://api.web3forms.com/submit', accessKey '<key from web3forms.com>'.
      Empty endpoint = forms tell people plainly that nothing was sent and to call. */

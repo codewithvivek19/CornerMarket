@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if(/^\/v2(\/|$)/.test(location.pathname))history.replaceState(null,'',location.pathname.replace(/^\/v2\/?/,'/').replace(/(index)?\.html$|index$/,'')+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merchandise — Corner Market &amp; Café</title>
 <meta name="description" content="Groceries, cold drinks and ice, trail and camp supplies, home and auto, health and everyday items, and Corner goods.">
 <meta name="theme-color" content="#faf7f0">
 <meta property="og:title" content="Merchandise — Corner Market &amp; Café">
 <meta property="og:description" content="Groceries, cold drinks and ice, trail and camp supplies, home and auto, health and everyday items, and Corner goods.">
-<meta property="og:image" content="../assets/img/v2/og-v2.jpg">
-<link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+<meta property="og:image" content="/assets/img/v2/og-v2.jpg">
+<link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=14">
+<link rel="stylesheet" href="/v2/css/style.css?v=15">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,13 +24,13 @@
 <!-- ============ Header ============ -->
 <header class="nav" id="top">
   <div class="nav__in">
-    <a class="nav__logo" href="index.html" aria-label="Corner Market &amp; Café, home"><img src="../assets/img/logo.svg" alt="" width="906" height="594"></a>
-    <nav class="nav__links" aria-label="Primary"><a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn <em class="soon-dot">Soon</em></a><a href="menu.html">Café</a><a href="merchandise.html" aria-current="page">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a></nav>
-    <a class="pill pill--ink nav__cta nav__cta--menu" href="menu.html">See the full menu</a>
+    <a class="nav__logo" href="/" aria-label="Corner Market &amp; Café, home"><img src="/assets/img/logo.svg" alt="" width="906" height="594"></a>
+    <nav class="nav__links" aria-label="Primary"><a href="/">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise" aria-current="page">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></nav>
+    <a class="pill pill--ink nav__cta nav__cta--menu" href="/menu">See the full menu</a>
     <button class="nav__burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span><span></span></button>
   </div>
   <div class="drawer" id="drawer" hidden>
-    <a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn <em class="soon-dot">Soon</em></a><a href="menu.html">Café</a><a href="merchandise.html" aria-current="page">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a>
+    <a href="/">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn <em class="soon-dot">Soon</em></a><a href="/menu">Café</a><a href="/merchandise" aria-current="page">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a>
     <a class="pill" href="tel:+12765794440">Call +1 276-579-4440</a>
   </div>
 </header>
@@ -42,7 +43,7 @@
     <p class="phero__sub reveal">Groceries, beer, wine and cold drinks, camping gear, medicines and a little hardware. If you need it on the trail, on the road or back at the cabin, chances are it’s here.</p>
     <div class="phero__ctas reveal"><a class="pill pill--ink" href="#aisles">Walk the aisles</a><a class="pill" href="tel:+12765794440">Call to check stock</a></div>
   </div>
-  <div class="wrap"><figure class="phero__img reveal"><img src="../assets/img/real/market-wide.webp" alt="Inside the market: snack aisles, drink coolers and the coffee bar chalkboard" fetchpriority="high"><span class="sticker sticker--label phero__sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg>Forgot something?</span></figure></div>
+  <div class="wrap"><figure class="phero__img reveal"><img src="/assets/img/real/market-wide.webp" alt="Inside the market: snack aisles, drink coolers and the coffee bar chalkboard" fetchpriority="high"><span class="sticker sticker--label phero__sticker" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-mtn"/></svg>Forgot something?</span></figure></div>
 </section>
 
 <section class="aisles" id="aisles" aria-labelledby="aisles-h">
@@ -51,7 +52,7 @@
     <h2 id="aisles-h" class="h1x split center"><span class="line">Six aisles,</span><span class="line">one stop.</span></h2>
     <div class="aisles__grid">
       <article class="aisle reveal"><span class="medal medal--sage"><svg viewBox="0 0 24 24"><use href="#i-cup"/></svg></span><h3>Groceries</h3><p>The basics for the cabin kitchen.</p><ul class="alist"><li>Milk &amp; eggs</li><li>Bread</li><li>Cereal</li><li>Canned goods</li><li>Pasta</li><li>Cheese &amp; deli</li><li>Condiments</li><li>Snacks</li></ul></article>
-      <article class="aisle aisle--drinks reveal"><div class="aisle__art"><img src="../assets/img/v2/merch-drinks.webp" onerror="this.onerror=null;this.src='../assets/img/v2/bar-scene.svg'" alt="Illustration of a pint of beer, a wine bottle and a glass of red wine" loading="lazy"></div><h3>Beer, wine &amp; cold drinks</h3><p>Fill the cooler before the climb. 21+ with ID for beer and wine.</p>
+      <article class="aisle aisle--drinks reveal"><div class="aisle__art"><img src="/assets/img/v2/merch-drinks.webp" onerror="this.onerror=null;this.src='/assets/img/v2/bar-scene.svg'" alt="Illustration of a pint of beer, a wine bottle and a glass of red wine" loading="lazy"></div><h3>Beer, wine &amp; cold drinks</h3><p>Fill the cooler before the climb. 21+ with ID for beer and wine.</p>
         <div class="aisle__feature"><span><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-beer"/></svg>Beer</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-wine"/></svg>Wine</span><span><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-soda"/></svg>Cold drinks</span></div>
         <ul class="alist"><li>Six-packs &amp; cases</li><li>Red, white &amp; rosé</li><li>Soda &amp; water</li><li>Sweet tea</li><li>Juice</li><li>Energy drinks</li><li>Bagged ice</li></ul></article>
       <article class="aisle reveal"><span class="medal medal--honey"><svg viewBox="0 0 24 24"><use href="#i-flame"/></svg></span><h3>Camping &amp; trail</h3><p>What the trailhead forgot to mention.</p><ul class="alist"><li>Firewood</li><li>Charcoal &amp; lighter fluid</li><li>Propane canisters</li><li>Camp stove fuel</li><li>Lanterns &amp; flashlights</li><li>Batteries</li><li>Rope &amp; tarps</li><li>Bug spray</li><li>Sunscreen</li><li>Rain ponchos</li><li>Paper plates &amp; utensils</li><li>Lighters &amp; matches</li></ul></article>
@@ -62,9 +63,9 @@
     <div class="gifts" id="gifts">
       <div class="gifts__copy reveal"><span class="tag">Gift shelves</span><h2 class="h2">Gifts &amp; crafts.</h2><p>Wood-burned boards, spoons and coasters, painted bracelets, notebooks, honey, stickers, sunglasses and pocket knives. Pieces come and go, so grab the one you like.</p></div>
       <div class="real__grid real__grid--three">
-      <figure class="real__t reveal"><img src="../assets/img/real/craft-top.webp" alt="Wood-burned spoons, spatulas and a flower-pattern serving board hanging on a rack" loading="lazy"><figcaption>Wood-burned kitchen pieces</figcaption></figure>
-      <figure class="real__t reveal"><img src="../assets/img/real/gift-shelf.webp" alt="Painted bracelets, notebooks, little bowls and wood-burned pieces on the gift shelves" loading="lazy"><figcaption>Bracelets, bowls and notebooks</figcaption></figure>
-      <figure class="real__t reveal"><img src="../assets/img/real/gift-top.webp" alt="Sunglasses, stickers, pocket knives and painted wood pieces on the gift shelves" loading="lazy"><figcaption>Shades, stickers and pocket knives</figcaption></figure>
+      <figure class="real__t reveal"><img src="/assets/img/real/craft-top.webp" alt="Wood-burned spoons, spatulas and a flower-pattern serving board hanging on a rack" loading="lazy"><figcaption>Wood-burned kitchen pieces</figcaption></figure>
+      <figure class="real__t reveal"><img src="/assets/img/real/gift-shelf.webp" alt="Painted bracelets, notebooks, little bowls and wood-burned pieces on the gift shelves" loading="lazy"><figcaption>Bracelets, bowls and notebooks</figcaption></figure>
+      <figure class="real__t reveal"><img src="/assets/img/real/gift-top.webp" alt="Sunglasses, stickers, pocket knives and painted wood pieces on the gift shelves" loading="lazy"><figcaption>Shades, stickers and pocket knives</figcaption></figure>
       </div>
     </div>
     <p class="aisles__note reveal">Shelves change with the season. Looking for something specific? Call <a href="tel:+12765794440">+1 276-579-4440</a> before you drive over.</p>
@@ -78,10 +79,10 @@
   <div class="wrap">
     <div class="foot__top">
       <div class="foot__brand">
-        <img src="../assets/img/logo-cream.svg" alt="Corner Market &amp; Café" width="906" height="594">
+        <img src="/assets/img/logo-cream.svg" alt="Corner Market &amp; Café" width="906" height="594">
         <p>A corner stop for a better pause.<br>Café, market and fuel at the foot of the Highlands.</p>
       </div>
-      <div class="foot__col"><h3>Explore</h3><a href="index.html">Home</a><a href="find-us.html">Find us</a><a href="inn.html">The Inn</a><a href="menu.html">Café</a><a href="merchandise.html">Merchandise</a><a href="fuels.html">Fuels</a><a href="contact.html">Contact</a></div>
+      <div class="foot__col"><h3>Explore</h3><a href="/">Home</a><a href="/find-us">Find us</a><a href="/inn">The Inn</a><a href="/menu">Café</a><a href="/merchandise">Merchandise</a><a href="/fuels">Fuels</a><a href="/contact">Contact</a></div>
       <div class="foot__col"><h3>Visit</h3><a href="https://www.google.com/maps/search/?api=1&amp;query=4013+Troutdale+Hwy+Mouth+of+Wilson+VA+24363" target="_blank" rel="noopener">4013 Troutdale Hwy<br>Mouth of Wilson, VA 24363</a><a href="tel:+12765794440">+1 276-579-4440</a><span class="foot__muted">Café &amp; store<br>Weekdays 6 am – 10 pm<br>Sunday 6 am – 4 pm<br>Fuel pumps open 24 hours</span></div>
     </div>
     <div class="foot__bottom">
@@ -115,8 +116,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-<script src="js/content.js?v=14" defer></script>
-<script src="js/main.js?v=14" defer></script>
-<script src="js/cart.js?v=14" defer></script>
+<script src="/v2/js/content.js?v=15" defer></script>
+<script src="/v2/js/main.js?v=15" defer></script>
+<script src="/v2/js/cart.js?v=15" defer></script>
 </body>
 </html>

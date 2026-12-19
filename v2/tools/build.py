@@ -2,12 +2,17 @@
 
 Edit page content in v2/pages/<name>.html, shared chrome here, then run:
     python3 v2/tools/build.py
+
+The finished pages are written to the project root, so the site has clean
+addresses (/, /menu, /contact). Preview them with: python3 v2/tools/serve.py
 """
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
-V = "14"  # cache-buster for css/js
+SITE = ROOT.parent  # finished pages go here
+V = "15"  # cache-buster for css/js
 
 TEL = "tel:+12765794440"
 PHONE = "+1 276-579-4440"
@@ -50,6 +55,22 @@ PAGES_CFG = [
 ]
 
 
+# Links to the old /v2/... addresses still open (browsers may have saved the old
+# permanent redirect, so the server must not redirect them back). Tidy the address bar.
+CLEAN = ("<script>if(/^\\/v2(\\/|$)/.test(location.pathname))history.replaceState(null,'',"
+         "location.pathname.replace(/^\\/v2\\/?/,'/').replace(/(index)?\\.html$|index$/,'')+location.search+location.hash)</script>")
+
+
+def clean_urls(html):
+    """Source files use plain relative paths; the site uses paths from the domain root."""
+    html = html.replace("../assets/", "/assets/")
+    html = re.sub(r'(href|src)="(css|js)/', r'\1="/v2/\2/', html)
+    names = "|".join(f[0][:-5] for f in PAGES_CFG)
+    html = re.sub(rf'href="({names})\.html(#[^"]*)?"',
+                  lambda m: f'href="/{"" if m[1] == "index" else m[1]}{m[2] or ""}"', html)
+    return html
+
+
 def head(title, desc, gl, file):
     pre = ""
     if file == "index.html":
@@ -63,6 +84,7 @@ def head(title, desc, gl, file):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{CLEAN}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
@@ -167,7 +189,7 @@ def build():
         body = (PAGES / file).read_text()
         html = (head(title, desc, gl, file) + header(file) + '\n<main id="main">\n' + body
                  + "</main>\n" + footer() + "\n" + sprite + "\n" + scripts(gl, extra) + "</body>\n</html>\n")
-        (ROOT / file).write_text(html)
+        (SITE / file).write_text(clean_urls(html))
         print("built", file)
 
 

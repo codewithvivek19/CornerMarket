@@ -83,7 +83,7 @@
   $$('[data-cone]').forEach(box => {
     let size = 'small', n = 2, busy = null;
     const read = $('[data-cone-read]', box), imgs = $$('[data-cone-img]', box), scoop = $('[data-scooper]', box);
-    const src = (s, k) => `../assets/img/v2/cone-${s}-${k}.webp`;
+    const src = (s, k) => `/assets/img/v2/cone-${s}-${k}.webp`;
     ['small', 'big'].forEach(s => [1, 2, 3].forEach(k => { const i = new Image(); i.src = src(s, k); }));
     const sync = () => {
       read.textContent = `${size === 'big' ? 'Big' : 'Small'} cone, ${n} scoop${n > 1 ? 's' : ''}`;

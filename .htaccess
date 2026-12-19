@@ -1,4 +1,4 @@
-# Hostinger (Apache/LiteSpeed): same redirects as vercel.json. Keep the two in step.
+# Hostinger (Apache/LiteSpeed): clean addresses. Keep in step with vercel.json.
 DirectoryIndex index.html
 Options -Indexes
 
@@ -8,12 +8,22 @@ RewriteEngine On
 RewriteRule (^|/)\.(git|impeccable|claude) - [R=404,L]
 RewriteRule ^(DESIGN|PRODUCT|GRAPHICS-PROMPT)\.md$ - [R=404,L]
 
-# the live site is in /v2/
-RewriteRule ^(index\.html)?$ /v2/ [R=301,L]
-RewriteRule ^(menu|find-us|inn|merchandise|fuels|contact)\.html$ /v2/$1.html [R=301,L]
-
 # old page names
-RewriteRule ^market\.html$ /v2/merchandise.html [R=301,L]
-RewriteRule ^fuel\.html$ /v2/fuels.html [R=301,L]
-RewriteRule ^visit\.html$ /v2/find-us.html [R=301,L]
-RewriteRule ^icecream\.html$ /v2/menu.html [R=301,L]
+RewriteRule ^market(\.html)?/?$ /merchandise [R=301,L]
+RewriteRule ^fuel(\.html)?/?$ /fuels [R=301,L]
+RewriteRule ^visit(\.html)?/?$ /find-us [R=301,L]
+RewriteRule ^icecream(\.html)?/?$ /menu [R=301,L]
+
+# /menu.html typed in the address bar becomes /menu
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/[a-z-]+\.html[\s?]
+RewriteRule ^(menu|find-us|inn|merchandise|fuels|contact)\.html$ /$1 [R=301,L]
+
+# old /v2/ addresses open the same page. Never redirect these: browsers saved the
+# earlier "/ goes to /v2/" redirect, and sending them back would loop forever.
+RewriteRule ^v2/?(index(\.html)?)?$ index.html [L]
+RewriteRule ^v2/(menu|find-us|inn|merchandise|fuels|contact)(\.html)?/?$ $1.html [L]
+
+# /menu shows menu.html
+RewriteRule ^(menu|find-us|inn|merchandise|fuels|contact)/?$ $1.html [L]

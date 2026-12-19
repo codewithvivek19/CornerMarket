@@ -7,7 +7,7 @@
   const TEL = '+12765794440', PHONE = '+1 276-579-4440', KEY = 'corner-order-v1';
   const UBER = 'https://www.order.store/store/corner-market-and-cafe/MAm30TLEQGOZM6IqsNmPCQ';
   const uberBtn = `<a class="pill pill--ink" href="${UBER}" target="_blank" rel="noopener">Order on Uber Eats ↗</a>`;
-  const onMenu = /menu\.html$/.test(location.pathname);
+  const onMenu = /\/menu(\.html)?\/?$/.test(location.pathname);
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const fmt = n => '$' + n.toFixed(2);
   let items = [];
@@ -28,7 +28,7 @@
     <nav class="dock" aria-label="Menu, added items and call">
       ${onMenu
         ? `<a class="dock__btn dock__btn--menu" href="#menu-root">${I.menu}<span>Sections</span></a>`
-        : `<a class="dock__btn dock__btn--menu" href="menu.html">${I.menu}<span>See the menu</span></a>`}
+        : `<a class="dock__btn dock__btn--menu" href="/menu">${I.menu}<span>See the menu</span></a>`}
       <button class="dock__btn dock__btn--order" type="button" aria-haspopup="dialog" aria-controls="osheet">${I.bag}<span class="dock__lbl">Added items</span><b class="dock__count" aria-hidden="true">0</b><span class="dock__total"></span></button>
       <a class="dock__btn dock__btn--call" href="tel:${TEL}">${I.call}<span>Call</span></a>
     </nav>
@@ -56,7 +56,7 @@
     dock.querySelector('.dock__total').textContent = n ? fmt(total()) : '';
     dock.querySelector('.dock__btn--order').setAttribute('aria-label', n ? `Added items, ${n} item${n > 1 ? 's' : ''}, ${fmt(total())}` : 'Added items, empty');
     if (!n) {
-      body.innerHTML = `<div class="osheet__empty"><b>Nothing here yet.</b><p>Tap the <span class="osheet__plus">+</span> next to anything on the menu and it lands here. Ready to order? Place it on Uber Eats or call the café.</p>${uberBtn}${onMenu ? '' : '<a class="pill" href="menu.html">Open the menu</a>'}</div>`;
+      body.innerHTML = `<div class="osheet__empty"><b>Nothing here yet.</b><p>Tap the <span class="osheet__plus">+</span> next to anything on the menu and it lands here. Ready to order? Place it on Uber Eats or call the café.</p>${uberBtn}${onMenu ? '' : '<a class="pill" href="/menu">Open the menu</a>'}</div>`;
       foot.innerHTML = '';
       return;
     }

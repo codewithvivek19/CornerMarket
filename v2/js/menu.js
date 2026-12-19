@@ -4,7 +4,7 @@
 (() => {
   const M = window.MENU2; if (!M) return;
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
-  const IMG = '../assets/img/';
+  const IMG = '/assets/img/';
   const money = p => /^[\d.]+$/.test(p) ? `$${p}` : p;
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const SHORT = { breakfast: 'Breakfast', lunch: 'Lunch', kitchen: 'Kitchen', drinks: 'Drinks', icecream: 'Ice cream', bar: 'Bar' };
