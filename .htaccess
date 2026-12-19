@@ -1,0 +1,19 @@
+# Hostinger (Apache/LiteSpeed): same redirects as vercel.json. Keep the two in step.
+DirectoryIndex index.html
+Options -Indexes
+
+RewriteEngine On
+
+# project files that visitors should not see
+RewriteRule (^|/)\.(git|impeccable|claude) - [R=404,L]
+RewriteRule ^(DESIGN|PRODUCT|GRAPHICS-PROMPT)\.md$ - [R=404,L]
+
+# the live site is in /v2/
+RewriteRule ^(index\.html)?$ /v2/ [R=301,L]
+RewriteRule ^(menu|find-us|inn|merchandise|fuels|contact)\.html$ /v2/$1.html [R=301,L]
+
+# old page names
+RewriteRule ^market\.html$ /v2/merchandise.html [R=301,L]
+RewriteRule ^fuel\.html$ /v2/fuels.html [R=301,L]
+RewriteRule ^visit\.html$ /v2/find-us.html [R=301,L]
+RewriteRule ^icecream\.html$ /v2/menu.html [R=301,L]
