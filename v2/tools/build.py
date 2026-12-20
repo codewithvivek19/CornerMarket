@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
 SITE = ROOT.parent  # finished pages go here
-V = "15"  # cache-buster for css/js
+V = "16"  # cache-buster for css/js
 
 TEL = "tel:+12765794440"
 PHONE = "+1 276-579-4440"

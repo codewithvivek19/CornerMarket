@@ -1552,3 +1552,7 @@ body::after{content:""; position:fixed; inset:0; z-index:70; pointer-events:none
   .note p{font-size:16px}
 }
 @media (max-width:809px){ .ojs__real{aspect-ratio:1/1} .ojs__real img{object-position:50% 0} }
+
+/* juicer photo: tall frame so the oranges and the glass both show */
+.ojs__real,.ojs__real:is(figure){aspect-ratio:4/5}
+.ojs__real img,.ojs__real:is(figure) img{object-position:50% 12%}
